@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The War on Drugs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom activity with the mood of a 1980s case room
+   IDEA a DEA field-office wall map: green radar map, typewritten case files pinned beside it
+   PICTURE hand-drawn Mercator map of Mexico, Central America, the Caribbean and the Andes with routes and case markers
+   COLOUR fixed night palette: jungle-black ground, deep green land, phosphor green accent, cream case paper
+   TYPE Impact-style condensed headlines + Courier typewriter metadata + Helvetica body
+   LAYOUT laptop: era tabs, then map left and case file right, timeline under; phone: title, tabs, map, timeline, case file */
+:root{color-scheme:dark;--bg:#06140c;--band:#0b2416;--sea:#0a2618;--sea2:#0d2f1e;--land:#1c4d30;--land2:#235c3a;--edge:#3e8a5c;--ink:#e6f2e8;--soft:#a9c9b4;--glow:#7dffa8;--paper:#eef3e4;--pink:#0e2a19;--rule:#2c5e40}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 20% -10%,#123a24 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;min-height:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(3vw,16px) 40px}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--rule);padding-bottom:14px}
+h1{font:400 clamp(34px,5vw,52px)/1.02 Anton,Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;letter-spacing:.01em;margin:0;color:var(--glow);text-shadow:0 0 18px rgba(125,255,168,.25)}
+.sub{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.prog{font:14px/1.3 "Courier New",Courier,monospace;color:var(--soft);text-align:right}
+.prog b{color:var(--glow);font-size:22px}
+.bar{height:8px;width:200px;background:#11331f;border:1px solid var(--rule);margin-top:6px;margin-left:auto}
+.bar i{display:block;height:100%;background:var(--glow);width:0}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:14px 0 10px;scrollbar-width:thin}
+.tabs button{font:700 14px/1.15 "Helvetica Neue",Arial,sans-serif;color:var(--soft);background:#0d2617;border:1px solid var(--rule);border-radius:3px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left}
+.tabs button small{display:block;font:12px "Courier New",monospace;color:#7fa58c}
+.tabs button[aria-pressed=true]{background:var(--glow);color:#062012;border-color:var(--glow)}
+.tabs button[aria-pressed=true] small{color:#0d3a20}
+button:focus-visible,.mk:focus-visible{outline:3px solid #d8ffe4;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+.mapbox{position:relative;background:var(--sea);border:2px solid var(--rule);border-radius:4px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.vhs{position:absolute;top:10px;left:12px;font:700 15px "Courier New",monospace;color:#d8ffe4;text-shadow:0 0 6px rgba(125,255,168,.7);pointer-events:none}
+.vhs span{display:block;font-weight:400}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);padding:10px 2px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:16px;height:16px}
+.toggle{margin-left:auto;font:13px "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#0d2617;border:1px solid var(--rule);border-radius:3px;padding:6px 10px;min-height:36px;cursor:pointer}
+.card{background:var(--paper);color:var(--pink);border-radius:2px;padding:20px 20px 18px;position:relative;box-shadow:0 2px 0 #c9d6c0,6px 8px 0 rgba(0,0,0,.35)}
+.card .meta{font:14px/1.35 "Special Elite","Courier New",Courier,monospace;display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #8aa892;padding-bottom:8px}
+.stamp{position:absolute;right:16px;top:44px;transform:rotate(-8deg);border:3px solid #2f7a4c;color:#2f7a4c;font:400 18px Anton,Impact,"Arial Narrow Bold",sans-serif;padding:2px 8px;letter-spacing:.06em;opacity:.85}
+.card h2{font:400 clamp(26px,3vw,32px)/1.08 Anton,Impact,"Arial Narrow Bold",sans-serif;margin:14px 0 2px;padding-right:96px;color:#0b2716}
+.place{font:15px "Special Elite","Courier New",Courier,monospace;margin:0 0 12px;color:#355c43}
+.card h3{font:700 13px/1.2 "Courier New",Courier,monospace;margin:14px 0 4px;color:#2f7a4c}
+.card p{margin:0}
+.kw{margin-top:14px!important;background:#dfe9d3;border-left:4px solid #2f7a4c;padding:8px 10px;font-size:15px}
+.kw b{display:block;font:700 13px "Courier New",monospace;color:#2f7a4c}
+.who{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:14px;color:#355c43}
+.who svg{width:15px;height:15px}
+.nav{display:flex;gap:10px;margin-top:14px}
+.nav button{flex:1;min-height:46px;font:700 15px "Helvetica Neue",Arial,sans-serif;border-radius:3px;cursor:pointer;border:2px solid var(--glow);background:transparent;color:var(--glow)}
+.nav button.next{background:var(--glow);color:#062012}
+.nav button:disabled{opacity:.35;cursor:default}
+.notes{margin-top:16px;border:1px solid var(--rule);border-radius:3px;background:#0b2215;padding:14px 16px}
+.notes h4{margin:0 0 4px;font:400 22px/1.1 Anton,Impact,"Arial Narrow Bold",sans-serif;color:var(--glow)}
+.notes .intro{color:var(--soft);margin:0 0 8px;font-size:15px}
+.notes ol{margin:0;padding-left:22px}
+.notes li{margin:6px 0}
+.tl{margin-top:16px;border:1px solid var(--rule);border-radius:3px;background:#0a1f13;padding:10px 14px 6px}
+.tl h4{margin:0;font:700 13px "Courier New",monospace;color:var(--soft)}
+.track{position:relative;margin:8px 6px 0}
+.tick{position:absolute;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;border:2px solid #4f8d66;background:#0a1f13;cursor:pointer;padding:0}
+.tick.on{border-color:var(--glow);background:#1f6b40}
+.tick.seen{background:#4f8d66}
+.tick.on.seen{background:var(--glow)}
+.tick.sel{width:20px;height:20px;margin-left:-10px;background:#d8ffe4;border-color:#fff;box-shadow:0 0 10px var(--glow)}
+.axis{position:relative;height:26px;border-top:1px solid var(--rule);margin:0 6px}
+.axis span{position:absolute;top:4px;transform:translateX(-50%);font:12px "Courier New",monospace;color:#7fa58c}
+.foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:#7fa58c;font-size:13px}
+.foot button{font:13px Arial,sans-serif;color:var(--soft);background:none;border:1px solid var(--rule);border-radius:3px;padding:6px 10px;cursor:pointer;min-height:36px}
+.mk{cursor:pointer}
+.ring{fill:none;stroke:#d8ffe4;stroke-width:2.5;animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.route{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 7;animation:flow 1.2s linear infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){.ring,.route{animation:none}}
+@media(max-width:900px){.card h2{padding-right:0;margin-top:52px}}
+@media(max-width:900px){.grid{display:flex;flex-direction:column;align-items:stretch}.grid>div{display:contents}.mapbox{order:1}.legend{order:2}.card{order:3}.nav{order:4}.tl{order:5}.notes{order:6}}
+@media(max-width:600px){.tabs{display:flex;overflow-x:auto}.tabs button{flex:none}.prog{text-align:left}.bar{margin-left:0}.vhs{font-size:12px}.legend{font-size:12px}.minor{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>The War on Drugs</h1>
+    <p class="sub">From Medellín and Cali to Guadalajara. Click each marker on the map to open a case file. Then answer the two questions for each time period on paper.</p>
+  </div>
+  <div class="prog" aria-live="polite">Case files reviewed<br><b id="seen">0</b> / <span id="total">0</span><div class="bar"><i id="barfill"></i></div></div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Time periods"></nav>
+
+<div class="grid">
+  <div>
+    <div class="mapbox">
+      <svg id="map" role="img" aria-label="Map of Mexico, Central America, the Caribbean and northern South America with case file markers"></svg>
+      <div class="vhs" aria-hidden="true">▶ PLAY<span id="vhsdate"></span></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="tl">
+      <h4>Timeline: every case file, 1972–1990</h4>
+      <div class="track" id="track"></div>
+      <div class="axis" id="axis"></div>
+    </div>
+  </div>
+  <div>
+    <article class="card" id="card" aria-live="polite"></article>
+    <div class="nav"><button id="prev" type="button">◀ Previous</button><button id="next" class="next" type="button">Next case ▶</button></div>
+    <section class="notes" id="notes"></section>
+  </div>
+</div>
+
+<div class="foot"><span>Map outlines are simplified. Use arrow keys or the buttons to move between case files.</span><button id="reset" type="button">Clear reviewed marks</button></div>
+</div>
+
+<script>
+{
+const ERAS=[
+{id:1,n:'The cartels begin',y:'1970s',i:'Two drug gangs form in Colombia while the brand-new DEA is busy with other drugs.',q:['Name the two Colombian cartels and the city each one came from.','Why did the DEA not focus on cocaine at first?']},
+{id:2,n:'The Caribbean route',y:'1978–1982',i:'Planes full of cocaine hop across Caribbean islands into Florida.',q:['Look at the map. Why were the Bahamas a good stopping point for smugglers?','What did the US do in 1982 to stop the Caribbean route?']},
+{id:3,n:'Going after Escobar',y:'1984–1986',i:'The DEA gets a spy inside the Medellín Cartel, and the cartel fights back.',q:['How did Barry Seal help the DEA build a case against Pablo Escobar?','Why did the Medellín Cartel kill Barry Seal?']},
+{id:4,n:'The Mexico route',y:'1980–1985',i:'Cocaine starts moving through Mexico, and a DEA agent is murdered.',q:['Trace the route on the map from Colombia to the US border. What countries does it pass through?','Why did the Guadalajara Cartel blame Kiki Camarena for the Rancho El Búfalo raid?']},
+{id:5,n:'The fall of El Padrino',y:'1986–1989',i:'The US gets tougher, the cartels turn on each other, and the Guadalajara boss is finally caught.',q:['What happened to the Guadalajara Cartel after Félix Gallardo was arrested?','Squeeze one smuggling route and the drugs move to another. Give one example from this activity.']}
+];
+const GROUPS={med:'Medellín Cartel',cali:'Cali Cartel',gdl:'Guadalajara Cartel',us:'US government and DEA',oth:'Others'};
+const GC={med:'#9dffbf',cali:'#d6f5a0',gdl:'#41d68e',us:'#f2fbf4',oth:'#a4c2ae'};
+const L={medellin:[-75.57,6.25],cali:[-76.53,3.45],caliair:[-76.38,3.54],bogota:[-74.07,4.71],culiacan:[-107.39,24.8],lima:[-77.03,-12.05],miami:[-80.19,25.77],dadeland:[-80.31,25.69],normans:[-76.82,24.6],batonrouge:[-91.15,30.45],tranq:[-72.9,0.4],managua:[-86.25,12.13],turks:[-71.14,21.47],guadalajara:[-103.35,20.67],tegus:[-87.2,14.07],elpaso:[-106.45,31.75],bufalo:[-104.9,27.2],sanjose:[-84.09,9.93],panama:[-79.52,8.98],mexcity:[-99.13,19.43],covenas:[-75.68,9.4],envigado:[-75.59,6.17],guarne:[-75.44,6.28],lauderdale:[-80.14,26.12]};
+const OFF={dc:[-65.9,32.4,'Washington, D.C.'],ny:[-65.9,30.75,'New York City']};
+const E=[
+{e:1,y:1972,d:'Early 1970s',t:'The Cali Cartel begins',p:'Cali, Colombia',at:'cali',g:'cali',k:'Cartel: a group of drug traffickers who work together',w:'Brothers Gilberto and Miguel Rodríguez Orejuela start smuggling drugs out of Cali.',m:'The Cali Cartel stayed quiet and paid bribes instead of using bombs. That helped it last a long time.'},
+{e:1,y:1972.8,d:'Early 1970s',t:'Escobar’s gang grows in Medellín',p:'Medellín, Colombia',at:'medellin',g:'med',k:'Coca: the plant that cocaine is made from',w:'Pablo Escobar and his partners buy coca from Peru and Bolivia and turn it into cocaine in Colombia.',m:'Colombia became the place where most of the world’s cocaine was made.'},
+{e:1,y:1973.5,d:'1973',t:'The DEA is created',p:'Washington, D.C.',off:'dc',g:'us',k:'DEA: the Drug Enforcement Administration, the US agency that fights drug smuggling',w:'President Nixon creates the DEA. At first its agents mostly chase heroin, not cocaine.',m:'Because no one was focused on cocaine, the Colombian cartels had time to grow.'},
+{e:1,y:1975.9,d:'1975',t:'A record cocaine seizure',p:'Cali airport, Colombia',at:'caliair',g:'med',k:'Seizure: when police take illegal drugs away',w:'Colombian police take 600 kilos of cocaine from a small plane. Traffickers get revenge by killing about 40 people in one weekend.',m:'It showed how big and how violent the cocaine business had become.'},
+{e:1,y:1976.4,d:'1976',t:'Escobar’s first arrest',p:'Medellín, Colombia',at:'medellin',g:'med',k:'Plata o plomo: “silver or lead,” meaning take a bribe or get shot',w:'Escobar is arrested with cocaine. The officers who arrested him are later killed, and he goes free.',m:'Escobar used bribes and murder to stay out of prison for years.'},
+{e:2,y:1978.2,d:'About 1978',t:'An island for smugglers',p:'Norman’s Cay, Bahamas',at:'normans',g:'med',k:'Smuggling: secretly moving illegal goods across a border',w:'Carlos Lehder buys most of a small island in the Bahamas. Planes from Colombia stop there to refuel on the way to Florida.',m:'Fleets of small planes could carry far more cocaine than people sneaking it in one bag at a time.'},
+{e:2,y:1979.5,d:'1979',t:'The “Cocaine Cowboys”',p:'Miami, Florida',at:'dadeland',g:'oth',k:'Trafficker: someone who sells or moves illegal drugs',w:'Drug traffickers open fire in a busy Miami shopping mall. Miami becomes known for drug violence.',m:'The violence made Americans demand that the government do something about cocaine.'},
+{e:2,y:1981.2,d:'1981',t:'An American pilot joins the cartel',p:'Baton Rouge, Louisiana',at:'batonrouge',g:'oth',k:'Airdrop: dropping cargo from a plane instead of landing',w:'Barry Seal, a pilot from Louisiana, flies cocaine for the Medellín Cartel. He drops loads into rural Louisiana.',m:'Seal later switched sides and became the DEA’s most important spy against Escobar.'},
+{e:2,y:1982.05,d:'1982',t:'The US closes the Caribbean',p:'Miami, Florida',at:'miami',g:'us',k:'Task force: a team from different agencies working on one problem',w:'President Reagan sends a task force to South Florida. The DEA and the military patrol the skies over the Bahamas.',m:'With the Caribbean blocked, smugglers looked for a new way in: Mexico.'},
+{e:3,y:1984.19,d:'March 1984',t:'A giant jungle lab is raided',p:'Caquetá, Colombia',at:'tranq',g:'us',k:'Lab: a hidden place where coca is turned into cocaine',w:'Colombian police and the DEA raid a huge cocaine lab in the jungle and seize about 14 tons of cocaine.',m:'It was the biggest blow to the Medellín Cartel so far, and the cartel wanted revenge.'},
+{e:3,y:1984.33,d:'April 1984',t:'A government minister is murdered',p:'Bogotá, Colombia',at:'bogota',g:'med',k:'Extradition: sending a suspect to another country to stand trial',w:'Cartel gunmen kill Colombia’s Justice Minister, who had exposed Escobar. Colombia agrees to send traffickers to the US for trial.',m:'Being sent to a US prison was what the cartel leaders feared most.'},
+{e:3,y:1984.45,d:'June 1984',t:'The secret camera',p:'Managua, Nicaragua',at:'managua',g:'us',k:'Informant: a person who secretly gives information to police',w:'Barry Seal, now working for the DEA, uses a hidden camera to photograph Escobar loading cocaine onto his plane. A US court charges Escobar with drug crimes.',m:'It was the first US case against Escobar. When newspapers revealed Seal was a spy, his life was in danger.'},
+{e:3,y:1986.13,d:'February 1986',t:'Barry Seal is killed',p:'Baton Rouge, Louisiana',at:'batonrouge',g:'med',k:'Witness: a person who tells a court what they saw',w:'Medellín Cartel gunmen kill Seal in Louisiana before he can testify against the cartel leaders.',m:'The cartel showed it would kill witnesses even inside the United States.'},
+{e:4,y:1980.2,d:'About 1980',t:'The Guadalajara Cartel forms',p:'Guadalajara, Mexico',at:'guadalajara',g:'gdl',k:'Corruption: when officials take bribes to break the rules',w:'Miguel Ángel Félix Gallardo, a former police officer, starts the Guadalajara Cartel with two partners. He pays officials to protect it.',m:'It was the first cartel to control drug smuggling across all of Mexico.'},
+{e:4,y:1981.5,d:'Early 1980s',t:'The Honduran connection',p:'Tegucigalpa, Honduras',at:'tegus',g:'gdl',k:'Middleman: someone who connects a buyer and a seller',w:'Juan Matta-Ballesteros, a trafficker from Honduras, connects the Guadalajara Cartel with the Colombian cartels.',m:'Mexican smugglers began moving Colombian cocaine, not just marijuana.'},
+{e:4,y:1983,d:'Mid-1980s',t:'Cocaine moves to Mexico',p:'US–Mexico border',at:'elpaso',g:'gdl',k:'Balloon effect: squeeze one smuggling route and the drugs move to another',w:'With the Caribbean blocked, Colombian cocaine travels through Mexico and across the US border.',m:'Mexican cartels grew rich and powerful. This is the balloon effect.'},
+{e:4,y:1984.85,d:'November 1984',t:'The Rancho El Búfalo raid',p:'Chihuahua, Mexico',at:'bufalo',g:'us',k:'Raid: a surprise attack by police or soldiers',w:'Mexican soldiers destroy a giant marijuana farm. The tip came from DEA agent Enrique “Kiki” Camarena.',m:'The cartel lost millions of dollars and blamed Camarena.'},
+{e:4,y:1985.1,d:'February 1985',t:'Kiki Camarena is kidnapped',p:'Guadalajara, Mexico',at:'guadalajara',g:'gdl',k:'Kidnapping: taking someone by force',w:'Camarena is kidnapped in Guadalajara, tortured and murdered. Two cartel leaders are caught within weeks, but Félix Gallardo stays free.',m:'The US was furious and put heavy pressure on Mexico to catch everyone involved.'},
+{e:5,y:1986.27,d:'1986',t:'Drugs become a security threat',p:'Washington, D.C.',off:'dc',g:'us',k:'National security: protecting a country from serious danger',w:'President Reagan declares that drug trafficking is a threat to US national security. Congress passes tough new prison sentences.',m:'The US now treated the drug war almost like a real war.'},
+{e:5,y:1987.1,d:'1987',t:'Carlos Lehder is captured',p:'Near Medellín, Colombia',at:'guarne',g:'med',k:'Trial: when a court decides if someone is guilty',w:'Colombian police capture Lehder and send him to the US. He is sentenced to life in prison.',m:'He was the first big Medellín leader put on trial in the US.'},
+{e:5,y:1988.04,d:'1988',t:'The cartels go to war',p:'Medellín, Colombia',at:'medellin',g:'cali',k:'Rival: an enemy who competes with you',w:'A car bomb explodes outside Escobar’s building. He blames the Cali Cartel, and the two cartels become enemies.',m:'Cali later helped the police hunt Escobar, who was killed in 1993.'},
+{e:5,y:1988.26,d:'April 1988',t:'Matta-Ballesteros is seized',p:'Tegucigalpa, Honduras',at:'tegus',g:'us',k:'Sovereignty: a country’s right to control what happens inside its borders',w:'US Marshals grab Matta in Honduras and fly him to the US. Angry protesters set fire to part of the US embassy.',m:'Many Hondurans saw it as the US ignoring their country’s laws.'},
+{e:5,y:1989.27,d:'April 8, 1989',t:'El Padrino is arrested',p:'Guadalajara, Mexico',at:'guadalajara',g:'gdl',k:'Plaza: a cartel’s territory for smuggling drugs',w:'Mexican police arrest Félix Gallardo for Camarena’s murder. He spends the rest of his life in prison.',m:'His cartel split into smaller cartels in Tijuana, Sinaloa and Juárez. They became even more violent.'}
+];
+E.sort((a,b)=>a.e-b.e||a.y-b.y);
+E.forEach((x,i)=>x.i=i);
+const ROUTES=[
+{n:'Coca from Peru',eras:[1,2,3],pts:[[-76.2,-8.3],[-75.57,6.25]],b:.12},
+{n:'Coca from Bolivia',eras:[1,2,3],pts:[[-65.4,-16.9],[-75.57,6.25]],b:-.15},
+{n:'Cali to New York',eras:[1],pts:[[-76.53,3.45],[-65.9,30.75]],b:-.12},
+{n:'Caribbean air route',eras:[2,3],pts:[[-72.3,11.9],[-76.82,24.6],[-80.19,25.77]],b:.1},
+{n:'Airdrops into Louisiana',eras:[2,3],pts:[[-75.5,10.4],[-85.4,21.6],[-91.15,30.45]],b:.08},
+{n:'Colombia to Mexico',eras:[4,5],pts:[[-75.5,10.4],[-87.2,14.07],[-103.35,20.67]],b:.08},
+{n:'Across the border',eras:[4,5],pts:[[-103.35,20.67],[-117.02,32.52]],b:.12},
+{n:'Across the border',eras:[4,5],pts:[[-103.35,20.67],[-106.45,31.75]],b:-.1},
+{n:'Across the border',eras:[4,5],pts:[[-103.35,20.67],[-99.5,27.5]],b:-.15}
+];
+const PLAZAS=[['Tijuana plaza',-117.02,32.52],['Sinaloa plaza',-107.39,24.8],['Juárez plaza',-106.45,31.75]];
+
+/* projection */
+const LON0=-118,LON1=-57,LAT0=33.5,LAT1=-20,W=1000;
+const mer=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360));
+const K=W/((LON1-LON0)*Math.PI/180);
+const H=Math.round((mer(LAT0)-mer(LAT1))*K);
+const P=(lon,lat)=>[(lon-LON0)*W/(LON1-LON0),(mer(LAT0)-mer(lat))*K];
+const f=n=>n.toFixed(1);
+const path=(pts,close=true)=>'M'+pts.map(p=>{const q=P(p[0],p[1]);return f(q[0])+','+f(q[1])}).join('L')+(close?'Z':'');
+const ell=(lon,lat,rx,ry,rot=0)=>{const c=P(lon,lat),a=P(lon+rx,lat),b=P(lon,lat+ry);return `<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${f(Math.abs(a[0]-c[0]))}" ry="${f(Math.abs(b[1]-c[1]))}" transform="rotate(${rot} ${f(c[0])} ${f(c[1])})"/>`};
+
+const MAIN=[[-125,40],[-118.5,34.0],[-117.1,32.55],[-116.6,31.8],[-116.0,30.4],[-115.2,29.5],[-114.2,28.1],[-114.1,27.1],[-113.0,26.5],[-112.1,25.0],[-111.3,24.3],[-110.0,22.9],[-109.4,23.3],[-110.3,24.2],[-110.7,24.8],[-111.3,25.9],[-112.2,27.3],[-112.9,28.4],[-113.6,29.2],[-114.6,30.6],[-114.8,31.8],[-113.5,31.3],[-112.8,30.6],[-112.2,29.4],[-111.0,28.0],[-109.9,26.9],[-109.1,25.6],[-108.2,25.0],[-107.6,24.3],[-106.4,23.2],[-105.6,22.2],[-105.3,21.4],[-105.3,20.6],[-105.7,20.4],[-105.2,19.6],[-104.3,19.1],[-103.4,18.4],[-102.2,17.9],[-101.0,17.3],[-99.9,16.8],[-98.6,16.4],[-97.1,15.9],[-96.0,15.7],[-95.2,16.2],[-94.2,16.2],[-93.3,15.7],[-92.4,14.6],[-91.4,13.95],[-90.6,13.9],[-89.5,13.45],[-88.5,13.2],[-87.8,13.2],[-87.6,13.0],[-87.3,12.9],[-87.0,12.4],[-86.2,11.9],[-85.7,11.15],[-85.8,10.4],[-85.85,10.0],[-85.2,9.85],[-84.9,9.8],[-84.6,9.5],[-84.0,9.2],[-83.6,8.6],[-83.3,8.3],[-82.9,8.15],[-82.0,8.2],[-81.2,7.6],[-80.4,7.3],[-80.0,7.6],[-80.4,8.2],[-79.9,8.6],[-79.5,8.95],[-78.9,9.0],[-78.4,8.4],[-78.2,7.9],[-77.9,7.2],[-77.5,6.6],[-77.4,5.6],[-77.3,4.6],[-77.1,3.9],[-77.6,3.0],[-78.4,2.5],[-78.8,1.8],[-79.7,1.0],[-80.1,0.4],[-80.5,-0.4],[-80.7,-1.0],[-80.9,-2.2],[-80.3,-2.6],[-80.0,-3.2],[-80.3,-3.45],[-80.9,-3.9],[-81.3,-4.6],[-81.1,-5.1],[-80.9,-5.8],[-79.9,-6.8],[-79.0,-8.1],[-78.6,-9.1],[-77.6,-11.0],[-77.1,-12.0],[-76.4,-13.3],[-76.2,-13.9],[-75.2,-15.4],[-73.5,-16.5],[-72.0,-17.3],[-71.0,-17.9],[-70.3,-18.5],[-70.2,-20.5],[-70.1,-24],[-45,-24],[-45,2],[-56,6.0],[-57.2,6.0],[-58.2,6.8],[-58.6,7.4],[-59.5,8.0],[-60.4,8.5],[-61.0,8.6],[-61.6,9.4],[-62.3,10.3],[-61.9,10.72],[-62.8,10.7],[-63.8,10.65],[-64.2,10.5],[-64.7,10.1],[-65.3,10.1],[-66.1,10.6],[-66.9,10.6],[-67.9,10.5],[-68.3,10.8],[-68.8,11.4],[-69.6,11.45],[-69.8,11.7],[-70.0,12.2],[-70.25,11.9],[-70.3,11.55],[-71.1,11.1],[-71.6,10.95],[-71.9,11.3],[-71.3,11.85],[-71.3,12.3],[-71.7,12.45],[-72.2,12.0],[-72.9,11.6],[-73.4,11.25],[-74.2,11.25],[-74.8,11.05],[-75.5,10.45],[-75.6,9.6],[-76.1,9.4],[-76.8,8.6],[-76.9,8.0],[-77.2,8.4],[-77.4,8.7],[-77.9,9.2],[-78.5,9.45],[-79.5,9.6],[-79.9,9.35],[-80.6,8.95],[-81.2,8.8],[-81.8,9.0],[-82.2,9.3],[-82.6,9.6],[-83.0,10.0],[-83.5,10.6],[-83.7,10.95],[-83.8,11.9],[-83.65,12.7],[-83.5,13.4],[-83.4,14.0],[-83.2,14.9],[-83.4,15.25],[-84.4,15.85],[-85.5,15.95],[-86.4,15.8],[-86.9,15.75],[-87.6,15.8],[-87.95,15.85],[-88.5,15.75],[-88.9,15.9],[-88.6,16.2],[-88.3,17.1],[-88.2,17.6],[-88.0,18.3],[-87.7,18.9],[-87.4,19.6],[-87.4,20.3],[-86.85,21.15],[-87.05,21.55],[-87.6,21.45],[-88.6,21.5],[-89.7,21.3],[-90.35,21.0],[-90.45,20.4],[-90.5,19.7],[-90.9,19.1],[-91.8,18.65],[-92.7,18.6],[-93.5,18.45],[-94.4,18.15],[-94.9,18.5],[-95.6,18.75],[-96.1,19.2],[-96.4,19.85],[-96.9,20.6],[-97.3,21.0],[-97.4,21.6],[-97.85,22.25],[-97.75,23.2],[-97.7,24.2],[-97.5,25.0],[-97.15,25.95],[-97.3,26.8],[-97.4,27.8],[-96.6,28.3],[-95.4,28.9],[-94.8,29.3],[-93.8,29.7],[-92.3,29.55],[-91.3,29.3],[-90.3,29.1],[-89.4,29.0],[-89.2,29.3],[-89.6,29.9],[-89.4,30.2],[-88.6,30.35],[-88.0,30.6],[-87.2,30.4],[-86.3,30.4],[-85.4,29.9],[-84.8,29.7],[-84.0,30.05],[-83.3,29.4],[-82.8,28.8],[-82.65,27.9],[-82.6,27.3],[-82.1,26.6],[-81.8,26.0],[-81.2,25.4],[-80.9,25.15],[-80.4,25.25],[-80.15,25.8],[-80.05,26.7],[-80.2,27.4],[-80.6,28.4],[-80.95,29.2],[-81.3,30.0],[-81.4,30.7],[-81.15,31.6],[-80.4,32.3],[-79.5,33.2],[-78.5,34.0],[-75,36],[-125,40]];
+const LAKE=[[-71.6,10.95],[-71.5,10.5],[-71.1,10.2],[-71.0,9.6],[-71.3,9.1],[-71.8,9.2],[-72.0,9.8],[-71.8,10.4]];
+const ISL=[
+[[-84.95,21.85],[-84.0,22.65],[-83.0,23.0],[-82.4,23.15],[-81.6,23.15],[-80.6,23.1],[-79.7,22.6],[-78.4,22.4],[-77.3,21.6],[-76.0,21.1],[-75.6,20.75],[-74.15,20.25],[-74.6,20.05],[-75.8,19.95],[-77.4,19.85],[-77.3,20.7],[-78.0,20.8],[-78.6,21.5],[-79.9,21.7],[-80.4,22.05],[-81.8,22.2],[-82.3,22.7],[-83.4,22.2],[-84.3,21.9]],
+[[-73.4,19.9],[-72.8,19.95],[-72.2,19.8],[-71.65,19.9],[-70.7,19.8],[-69.9,19.65],[-69.15,19.3],[-68.3,18.6],[-68.6,18.2],[-69.9,18.45],[-70.5,18.2],[-71.4,17.6],[-71.7,18.3],[-72.5,18.2],[-73.5,18.2],[-74.45,18.35],[-73.8,18.6],[-73.0,18.5],[-72.35,18.55],[-72.7,19.1],[-72.7,19.45],[-73.3,19.6]],
+[[-78.35,18.3],[-77.9,18.5],[-77.0,18.45],[-76.3,18.2],[-76.2,17.9],[-76.8,17.9],[-77.2,17.75],[-77.8,17.85],[-78.2,18.15]],
+[[-67.25,18.4],[-66.0,18.48],[-65.6,18.35],[-65.65,18.0],[-66.4,17.95],[-67.2,17.95]],
+[[-61.92,10.05],[-61.65,10.7],[-60.95,10.8],[-60.92,10.1],[-61.6,10.05]]
+];
+const ELL=[[-82.85,21.7,.3,.2],[-78.4,26.62,.75,.12,-10],[-77.2,26.35,.18,.5,20],[-77.95,24.4,.32,.7],[-77.38,25.03,.13,.07],[-76.25,25.2,.08,.55,-25],[-76.55,24.0,.08,.6,-40],[-75.5,24.3,.08,.4,-15],[-75.1,23.25,.08,.45,-30],[-73.95,22.4,.25,.25],[-73.0,22.38,.25,.07],[-73.35,21.05,.38,.22],[-71.8,21.78,.4,.15],[-71.14,21.47,.06,.07],[-81.25,19.3,.2,.06],[-86.9,20.4,.08,.2],[-63.95,11.0,.3,.1],[-68.95,12.15,.2,.07],[-70.0,12.5,.12,.06],[-68.25,12.15,.12,.08],[-61.5,16.2,.25,.15],[-61.35,15.4,.08,.15],[-61.0,14.65,.12,.18],[-60.97,13.9,.07,.13],[-61.2,13.25,.06,.1],[-59.55,13.15,.1,.12],[-61.7,12.1,.07,.1],[-61.8,17.07,.1,.08],[-62.75,17.3,.1,.06],[-64.8,18.35,.15,.05],[-60.7,11.25,.12,.06]];
+const BORD=[
+[[-117.1,32.55],[-114.7,32.7],[-111.1,31.33],[-108.2,31.33],[-108.2,31.78],[-106.5,31.78],[-104.9,30.6],[-104.4,29.6],[-103.1,29.0],[-102.4,29.8],[-100.9,29.35],[-99.5,27.5],[-98.2,26.1],[-97.15,25.95]],
+[[-92.25,14.55],[-92.2,15.25],[-91.8,16.07],[-90.45,16.07],[-90.45,17.82],[-89.15,17.82],[-89.2,15.9]],[[-89.15,17.95],[-88.3,18.5]],
+[[-90.1,13.75],[-89.35,14.42],[-88.2,15.72]],[[-89.35,14.42],[-87.8,13.9],[-87.75,13.2]],[[-87.3,12.98],[-86.0,13.9],[-85.0,14.5],[-83.15,15.0]],
+[[-85.7,11.1],[-84.7,11.08],[-83.7,10.93]],[[-82.9,8.05],[-82.6,9.55]],[[-77.9,7.2],[-77.4,8.7]],
+[[-71.3,11.85],[-72.2,11.1],[-72.5,10.0],[-72.9,9.0],[-72.4,8.0],[-72.3,7.4],[-70.1,7.0],[-67.8,6.2],[-67.5,5.5],[-67.8,4.5],[-67.3,3.4],[-67.3,2.0],[-66.9,1.2]],
+[[-78.8,1.4],[-77.4,0.8],[-75.3,-0.1],[-73.6,-1.3],[-72.3,-2.4],[-70.1,-2.6],[-69.95,-4.2],[-69.4,-1.1],[-70.0,0.6],[-69.2,1.0],[-66.9,1.2]],
+[[-80.3,-3.45],[-79.0,-4.9],[-78.3,-3.4],[-75.3,-0.1]],
+[[-69.95,-4.2],[-72.9,-5.2],[-73.7,-7.4],[-72.6,-9.0],[-70.5,-9.5],[-70.5,-11.0],[-69.6,-10.95],[-68.7,-12.5],[-69.0,-15.3],[-69.5,-17.5],[-70.4,-18.35]],
+[[-69.5,-17.5],[-68.5,-19.0],[-68.3,-21]],
+[[-69.6,-10.95],[-65.3,-9.8],[-64.0,-12.5],[-61.8,-13.5],[-60.4,-13.9],[-60.2,-16.3],[-58.4,-16.3],[-58.0,-20.5]],
+[[-60.0,8.55],[-61.4,5.9],[-60.7,5.2],[-60.1,4.5],[-62.8,4.0],[-64.6,4.1],[-66.9,1.2]],
+[[-60.1,4.5],[-59.6,2.0],[-58.5,1.3],[-57,1.8]]
+];
+const LBL=[['UNITED STATES',-97.5,32.1,15],['MEXICO',-102.5,24.2,18],['GUATEMALA',-90.9,15.4,10,1],['HONDURAS',-86.6,14.75,10,1],['NICARAGUA',-85.2,12.95,10,1],['COSTA RICA',-84.2,10.35,9,1],['PANAMA',-80.6,8.3,10,1],['CUBA',-78.6,22.9,12],['COLOMBIA',-73.6,3.0,17],['VENEZUELA',-66.0,7.3,15],['ECUADOR',-78.4,-1.6,11,1],['PERU',-75.2,-9.6,16],['BOLIVIA',-64.5,-15.2,14],['BRAZIL',-63.5,-6.5,16],['BAHAMAS',-75.9,26.4,10,1],['HAITI',-72.6,19.3,9,1],['DOM. REP.',-70.3,19.05,9,1],['JAMAICA',-77.3,17.3,9,1]];
+const SEAS=[['Gulf of Mexico',-90.5,25.2],['Caribbean Sea',-75.5,15.2],['Pacific Ocean',-100,11],['Atlantic Ocean',-72.5,29.5]];
+const CITY=[['Medellín',-75.57,6.25,-1],['Bogotá',-74.07,4.71,1],['Cali',-76.53,3.45,-1],['Miami',-80.19,25.77,1],['Guadalajara',-103.35,20.67,-1],['Mexico City',-99.13,19.43,1],['Tegucigalpa',-87.2,14.07,1],['Managua',-86.25,12.13,-1],['Panama City',-79.52,8.98,1],['Lima',-77.03,-12.05,1],['Norman’s Cay',-76.82,24.6,1],['Baton Rouge',-91.15,30.45,-1]];
+
+/* build static map */
+const svg=document.getElementById('map');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+let g=`<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2f1e"/><stop offset="1" stop-color="#071a10"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#245e3b"/><stop offset="1" stop-color="#173f27"/></linearGradient><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="rgba(0,0,0,.18)"/></pattern></defs>`;
+g+=`<rect width="${W}" height="${H}" fill="url(#sg)"/>`;
+let grat='';for(let lo=-115;lo<=-60;lo+=5){const a=P(lo,LAT0),b=P(lo,LAT1);grat+=`M${f(a[0])},0V${H}`}for(let la=-15;la<=30;la+=5){const a=P(LON0,la);grat+=`M0,${f(a[1])}H${W}`}
+g+=`<path d="${grat}" stroke="#2a6a44" stroke-opacity=".35" stroke-width="1" fill="none"/>`;
+const eq=P(LON0,0)[1],tc=P(LON0,23.44)[1];
+g+=`<path d="M0,${f(eq)}H${W}" stroke="#3e8a5c" stroke-dasharray="2 6" stroke-width="1.5"/><text x="8" y="${f(eq-6)}" fill="#5f9d76" font-size="13" font-family="Courier New,monospace">Equator</text><text x="8" y="${f(tc-6)}" fill="#5f9d76" font-size="13" font-family="Courier New,monospace" class="minor">Tropic of Cancer</text><path d="M0,${f(tc)}H${W}" stroke="#3e8a5c" stroke-dasharray="2 6" stroke-width="1" class="minor"/>`;
+g+=`<g fill="url(#lg)" stroke="#4fa06f" stroke-width="1.3" stroke-linejoin="round"><path d="${path(MAIN)}"/>${ISL.map(p=>`<path d="${path(p)}"/>`).join('')}${ELL.map(e=>ell(...e)).join('')}</g>`;
+g+=`<path d="${path(LAKE)}" fill="#0b2a1a" stroke="#4fa06f" stroke-width="1"/>`;
+g+=`<g fill="none" stroke="#6fb88a" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="5 4">${BORD.map(b=>`<path d="${path(b,false)}"/>`).join('')}</g>`;
+g+=`<g font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#8cc9a2" text-anchor="middle" style="letter-spacing:.08em">${LBL.map(l=>{const p=P(l[1],l[2]);return `<text x="${f(p[0])}" y="${f(p[1])}" font-size="${l[3]+6}" ${l[4]?'class="minor"':''}>${l[0]}</text>`}).join('')}</g>`;
+g+=`<g font-family="Georgia,serif" font-style="italic" fill="#4f8d66" text-anchor="middle" font-size="21">${SEAS.map(s=>{const p=P(s[1],s[2]);return `<text x="${f(p[0])}" y="${f(p[1])}">${s[0]}</text>`}).join('')}</g>`;
+const bA=P(-68.9,33.4),bB=P(-57.3,28.6);
+g+=`<g><rect x="${f(bA[0])}" y="${f(bA[1])}" width="${f(bB[0]-bA[0])}" height="${f(bB[1]-bA[1])}" fill="#071a10" stroke="#4fa06f" stroke-dasharray="6 4"/><text x="${f(bA[0]+12)}" y="${f(bB[1]-12)}" font-family="Courier New,monospace" font-weight="700" font-size="17" fill="#9dffbf">Off the map</text>${Object.values(OFF).map(o=>{const p=P(o[0],o[1]);return `<text x="${f(p[0]+16)}" y="${f(p[1]+5)}" font-size="16" fill="#cfe9d8" font-family="Helvetica Neue,Arial,sans-serif">${o[2]}</text><circle cx="${f(p[0])}" cy="${f(p[1])}" r="3" fill="#4fa06f"/>`}).join('')}</g>`;
+g+=`<g id="routes"></g><g id="plazas"></g>`;
+g+=`<g font-family="Helvetica Neue,Arial,sans-serif" font-size="17" fill="#d8ffe4" style="paint-order:stroke;stroke:#0a2416;stroke-width:4px">${CITY.map(c=>{const p=P(c[1],c[2]);return `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3" fill="#d8ffe4" stroke="none"/><text x="${f(p[0]+c[3]*18)}" y="${f(p[1]-10)}" text-anchor="${c[3]<0?'end':'start'}">${c[0]}</text>`}).join('')}</g>`;
+g+=`<g id="marks"></g><rect width="${W}" height="${H}" fill="url(#scan)" pointer-events="none"/>`;
+svg.innerHTML=g;
+
+/* state */
+let era=1,sel=0,showRoutes=true,seen=new Set();
+try{const s=JSON.parse(localStorage.getItem('cocaineRoutesSeen')||'[]');s.forEach(i=>seen.add(i))}catch(e){}
+const save=()=>{try{localStorage.setItem('cocaineRoutesSeen',JSON.stringify([...seen]))}catch(e){}};
+const posOf=x=>x.off?P(OFF[x.off][0],OFF[x.off][1]):P(...L[x.at]);
+
+const shape=(g,x,y,s,fill,stroke)=>{
+ if(g==='med')return `<circle cx="${x}" cy="${y}" r="${s}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+ if(g==='cali')return `<path d="M${x},${y-s*1.3}L${x+s*1.3},${y}L${x},${y+s*1.3}L${x-s*1.3},${y}Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+ if(g==='gdl')return `<rect x="${x-s}" y="${y-s}" width="${s*2}" height="${s*2}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+ if(g==='us')return `<path d="M${x},${y-s*1.3}L${x+s*1.2},${y+s*.9}L${x-s*1.2},${y+s*.9}Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+ return `<circle cx="${x}" cy="${y}" r="${s}" fill="#0a2416" stroke="${fill}" stroke-width="4"/>`;
+};
+
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=ERAS.map(r=>`<button type="button" data-era="${r.id}" aria-pressed="false">${r.n}<small>${r.y}</small></button>`).join('');
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;era=+b.dataset.era;sel=E.find(x=>x.e===era).i;render(true)});
+
+document.getElementById('legend').innerHTML=Object.keys(GROUPS).map(k=>`<span><svg viewBox="-12 -12 24 24">${shape(k,0,0,7,GC[k],'#0a2416')}</svg>${GROUPS[k]}</span>`).join('')+`<button class="toggle" id="rt" type="button" aria-pressed="true">Hide routes</button>`;
+document.getElementById('rt').addEventListener('click',e=>{showRoutes=!showRoutes;e.target.textContent=showRoutes?'Hide routes':'Show routes';e.target.setAttribute('aria-pressed',showRoutes);render()});
+
+const curve=(a,b,bend)=>{const p=P(...a),q=P(...b),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];return `M${f(p[0])},${f(p[1])}Q${f(mx-dy*bend)},${f(my+dx*bend)} ${f(q[0])},${f(q[1])}`};
+
+function render(scrollTab){
+ const cur=E[sel];era=cur.e;seen.add(sel);save();
+ tabs.querySelectorAll('button').forEach(b=>{const on=+b.dataset.era===era;b.setAttribute('aria-pressed',on);if(on&&scrollTab)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+ /* routes */
+ const rs=ROUTES.filter(r=>showRoutes&&r.eras.includes(era));
+ document.getElementById('routes').innerHTML=rs.map(r=>{let d='';for(let k=0;k<r.pts.length-1;k++)d+=curve(r.pts[k],r.pts[k+1],r.b);const last=P(...r.pts[r.pts.length-1]);return `<path class="route" d="${d}" stroke="#c9ffd9" stroke-opacity=".85"><title>${r.n}</title></path><circle cx="${f(last[0])}" cy="${f(last[1])}" r="5" fill="#c9ffd9"/>`}).join('');
+ document.getElementById('plazas').innerHTML=(era===5&&sel===E.length-1?PLAZAS:[]).map(p=>{const q=P(p[1],p[2]);return `<text x="${f(q[0]+10)}" y="${f(q[1]+22)}" font-family="Impact,Arial Narrow Bold,sans-serif" font-size="18" fill="#9dffbf" style="paint-order:stroke;stroke:#0a2416;stroke-width:4px">${p[0]}</text>`}).join('');
+ /* markers, spread when they share a spot */
+ const vis=E.filter(x=>x.e===era);const cl=[];
+ vis.forEach(x=>{const p=posOf(x);let c=cl.find(c=>Math.hypot(c.p[0]-p[0],c.p[1]-p[1])<22);if(!c){c={p,items:[]};cl.push(c)}c.items.push(x)});
+ let mk='';
+ cl.forEach(c=>{const n=c.items.length;c.items.forEach((x,k)=>{let px=c.p[0],py=c.p[1];if(n>1){if(x.off){px-=k*28;}else{const a=-Math.PI/2+k*2*Math.PI/n;px+=Math.cos(a)*20;py+=Math.sin(a)*20}}
+  const s=x.i===sel,v=seen.has(x.i),sz=s?14:10;
+  mk+=`<g class="mk" tabindex="0" role="button" data-i="${x.i}" aria-label="${x.d}: ${x.t}">${s?`<circle class="ring" cx="${f(px)}" cy="${f(py)}" r="22"/>`:''}<circle cx="${f(px)}" cy="${f(py)}" r="24" fill="transparent"/>${shape(x.g,+f(px),+f(py),sz,v||s?GC[x.g]:'#0a2416',v||s?'#0a2416':GC[x.g])}${n>1&&!x.off?'':''}</g>`})});
+ const marks=document.getElementById('marks');marks.innerHTML=mk;
+ /* card */
+ const r=ERAS.find(z=>z.id===era),inEra=vis.indexOf(cur)+1;
+ document.getElementById('card').innerHTML=`<div class="meta"><span>Case file ${cur.i+1} of ${E.length}</span><span>Period ${r.id} of 5</span></div><div class="stamp">${seen.has(cur.i)?'REVIEWED':'OPEN'}</div><h2>${cur.t}</h2><p class="place">${cur.d} · ${cur.p}</p><h3>What happened</h3><p>${cur.w}</p><h3>Why it matters</h3><p>${cur.m}</p><p class="kw"><b>Key word</b> ${cur.k}</p><span class="who"><svg viewBox="-12 -12 24 24">${shape(cur.g,0,0,7,GC[cur.g]==='#f2fbf4'?'#2f7a4c':GC[cur.g],'#0e2a19')}</svg>${GROUPS[cur.g]}</span>`;
+ document.getElementById('vhsdate').textContent=cur.d.toUpperCase();
+ document.getElementById('prev').disabled=sel===0;
+ const nx=document.getElementById('next');nx.disabled=sel===E.length-1;nx.textContent=sel===E.length-1?'Last case':'Next case ▶';
+ document.getElementById('notes').innerHTML=`<h4>Questions: ${r.n}</h4><p class="intro">${r.i} Answer on paper.</p><ol>${r.q.map(q=>`<li>${q}</li>`).join('')}</ol>`;
+ /* progress */
+ document.getElementById('seen').textContent=seen.size;document.getElementById('total').textContent=E.length;
+ document.getElementById('barfill').style.width=(seen.size/E.length*100)+'%';
+ drawTrack();
+}
+document.getElementById('marks').addEventListener('click',ev=>{const m=ev.target.closest('.mk');if(m){sel=+m.dataset.i;render()}});
+document.getElementById('marks').addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const m=ev.target.closest('.mk');if(m){ev.preventDefault();sel=+m.dataset.i;render()}}});
+
+/* timeline */
+const Y0=1972,Y1=1990;
+function drawTrack(){
+ const tr=document.getElementById('track'),ax=document.getElementById('axis'),w=tr.clientWidth||600;
+ const byYear=[...E].sort((a,b)=>a.y-b.y),lanes=[],gap=10/w*(Y1-Y0);
+ const lane={};byYear.forEach(x=>{let k=0;while(k<5&&lanes[k]!==undefined&&x.y-lanes[k]<gap)k++;if(k===5)k=lanes.indexOf(Math.min(...lanes));lanes[k]=x.y;lane[x.i]=k});
+ const n=Math.max(...Object.values(lane))+1;tr.style.height=(n*17+6)+'px';
+ tr.innerHTML=E.map(x=>{const cls=['tick',x.e===era?'on':'',seen.has(x.i)?'seen':'',x.i===sel?'sel':''].join(' ');return `<button type="button" class="${cls}" data-i="${x.i}" style="left:${((x.y-Y0)/(Y1-Y0)*100).toFixed(2)}%;bottom:${lane[x.i]*17+2}px" title="${x.d}: ${x.t}" aria-label="${x.d}: ${x.t}"></button>`}).join('');
+ const step=w<520?4:2;let a='';for(let y=Y0;y<=Y1;y+=step)a+=`<span style="left:${((y-Y0)/(Y1-Y0)*100).toFixed(2)}%">${y}</span>`;ax.innerHTML=a;
+}
+document.getElementById('track').addEventListener('click',ev=>{const b=ev.target.closest('.tick');if(b){sel=+b.dataset.i;render(true)}});
+new ResizeObserver(()=>drawTrack()).observe(document.getElementById('track'));
+
+document.getElementById('prev').addEventListener('click',()=>{if(sel>0){sel--;render(true)}});
+document.getElementById('next').addEventListener('click',()=>{if(sel<E.length-1){sel++;render(true)}});
+document.addEventListener('keydown',ev=>{if(ev.target.closest&&ev.target.closest('input,textarea'))return;if(ev.key==='ArrowRight'&&sel<E.length-1){sel++;render(true)}if(ev.key==='ArrowLeft'&&sel>0){sel--;render(true)}});
+document.getElementById('reset').addEventListener('click',()=>{seen=new Set();save();render()});
+
+render();
+}
+</script>
+</body>
+</html>
