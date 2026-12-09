@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sultan and Shah</title>
+<meta name="claude:search" content="A three-part student assignment on the split between the Sunni Ottoman Empire under Selim I and the Shia Safavid Empire under Ismail I, compared with the Catholic Church and Martin Luther's Reformation. Students read illustrated sections, answer questions, and sort statements into compare-and-contrast columns with instant feedback. Styled like 16th-century Iznik tilework and illuminated manuscripts in cobalt and turquoise blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a teacher's illuminated reader — formal, rich, calm, readable for 10th graders.
+   IDEA: a 16th-century Iznik-tiled manuscript: pointed arches, star-lattice tilework, gilt hairlines.
+   PICTURE: two arched portrait niches — the Ottoman turban vs. the red Qizilbash taj — facing across 1514.
+   COLOUR and TYPE: lapis ground, cobalt + turquoise, Iznik white pages, thin gilt rules; Qizilbash red only as accent. Amiri titles, Source Serif body.
+   LAYOUT: sticky tab bar; each part is one manuscript page of short sections, callouts, timeline, questions. */
+:root{color-scheme:light dark;--ground:light-dark(#163a7a,#081633);--paper:light-dark(#fbfcfe,#0f1f42);--ink:light-dark(#0f1f3d,#e4ecf8);--soft:light-dark(#3b4d6e,#a9bad6);--cobalt:light-dark(#1a4a9c,#8db8ff);--turq:light-dark(#0f7c8a,#62d0dc);--tile:light-dark(#e6eefa,#16294f);--line:light-dark(#c6d5ee,#2a4374);--gilt:light-dark(#9a7a2e,#cfb066);--red:light-dark(#b02e26,#ef6b5f);--ok:light-dark(#11795b,#55d3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,"Times New Roman",serif;overflow-x:clip;background-color:var(--ground);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%237fc6e6' stroke-opacity='.22' stroke-width='1.4'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Cpath d='M32 11 53 32 32 53 11 32Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0 11 11M64 0 53 11M0 64 11 53M64 64 53 53'/%3E%3C/g%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Amiri,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0 0 .9em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:light-dark(#0e2b63,#06102a);border-bottom:2px solid var(--gilt);box-shadow:0 2px 10px #0004}
+.top nav{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:4px;padding:8px max(3vw,10px)}
+.top a{color:#dbe8ff;text-decoration:none;padding:10px 14px;border-radius:22px 22px 4px 4px;font-size:15px;min-height:44px;display:flex;align-items:center;border:1px solid transparent}
+.top a:hover{background:#ffffff14}
+.top a[aria-current=page]{background:light-dark(#fbfcfe,#16294f);color:light-dark(#163a7a,#cfe0ff);border-color:var(--gilt);font-weight:600}
+.wrap{max-width:1180px;margin:auto;padding:clamp(16px,3vw,40px) max(3vw,10px) 60px}
+.page{display:none;background:var(--paper);border:1px solid var(--gilt);outline:6px solid light-dark(#cfdcf3,#14254a);outline-offset:-14px;border-radius:6px;padding:clamp(26px,4.5vw,64px)}
+.page.on{display:block}
+.illum{border-bottom:1px solid var(--gilt);padding-bottom:22px;margin-bottom:28px;position:relative}
+.illum .kicker{color:var(--turq);font-size:16px;font-weight:600;margin-bottom:6px}
+.illum h1{font-size:clamp(34px,5vw,52px);color:var(--cobalt)}
+.illum .sub{color:var(--soft);font-size:18px;margin-top:10px;max-width:62ch}
+.rule{height:14px;margin:30px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1 20 7 14 13 8 7Z' fill='%231a4a9c'/%3E%3Ccircle cx='0' cy='7' r='2' fill='%230f7c8a'/%3E%3Ccircle cx='28' cy='7' r='2' fill='%230f7c8a'/%3E%3C/svg%3E") repeat-x center;opacity:.7}
+</style>
+<header class="top"><nav aria-label="Assignment parts">
+<a href="#home">Home</a><a href="#part-1">Part I · The Sultan's Faith</a><a href="#part-2">Part II · The Shah's Revolution</a><a href="#part-3">Part III · Compare &amp; Contrast</a>
+</nav></header>
+<main class="wrap">
+
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.capts{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:15px;color:var(--soft);margin-top:6px}
+.capts b{display:block;color:var(--ink);font-family:Amiri,serif;font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--tile);border:1px solid var(--line);border-radius:120px 120px 8px 8px/60px 60px 8px 8px;padding:42px 22px 22px;text-align:center;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--gilt)}
+.card .n{font-family:Amiri,serif;color:var(--turq);font-size:18px}
+.card h3{font-size:24px;color:var(--cobalt);margin:4px 0 8px}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.howto{background:var(--tile);border-left:4px solid var(--turq);padding:14px 18px;border-radius:4px;margin-top:22px;font-size:16px}
+@media(max-width:760px){.hero,.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="home" aria-label="Home">
+<div class="hero">
+<div>
+<div class="illum" style="border:0;margin:0;padding:0">
+<div class="kicker">Religious schisms, 1501–1555</div>
+<h1>Sultan and Shah: Islam's Great Divide</h1>
+<p class="sub">In 1517, a German monk named Martin Luther challenged the Catholic Church and split Western Christianity. At almost the same moment, the Islamic world was splitting too: the Sunni Ottoman Empire of Selim I against the new Shia Safavid Empire of Ismail I.</p>
+</div>
+<p style="margin-top:14px">This assignment asks you to look at both splits side by side. The Ottomans played a role in the Islamic world much like the Catholic Church did in Europe. Ismail I and the Safavids played a role much like Martin Luther and the Protestants. Then you'll decide how far those comparisons really hold up.</p>
+</div>
+<div>
+<svg viewBox="0 0 640 400" role="img" aria-labelledby="heroT">
+<title id="heroT">Two arched niches: on the left an Ottoman figure in a large white turban; on the right a Safavid figure in the tall red Qizilbash cap; between them, 1514</title>
+<defs>
+<linearGradient id="niche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6cc4"/><stop offset="1" stop-color="#0d2d68"/></linearGradient>
+<pattern id="lat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="#9fd6ec" stroke-opacity=".25"/></pattern>
+<symbol id="arch" viewBox="0 0 250 330"><path d="M0 330V120Q0 46 125 0Q250 46 250 120V330Z"/></symbol>
+</defs>
+<g>
+<path d="M40 370V160Q40 86 165 40Q290 86 290 160V370Z" fill="url(#niche)" stroke="#cfb066" stroke-width="3"/>
+<path d="M40 370V160Q40 86 165 40Q290 86 290 160V370Z" fill="url(#lat)"/>
+<path d="M350 370V160Q350 86 475 40Q600 86 600 160V370Z" fill="url(#niche)" stroke="#cfb066" stroke-width="3"/>
+<path d="M350 370V160Q350 86 475 40Q600 86 600 160V370Z" fill="url(#lat)"/>
+</g>
+<!-- Ottoman figure -->
+<g>
+<path d="M88 370Q92 292 165 280Q238 292 242 370Z" fill="#0a1d45"/>
+<path d="M150 282 165 330 180 282Z" fill="#1f8fa0"/>
+<rect x="152" y="250" width="26" height="34" fill="#0a1d45"/>
+<circle cx="165" cy="232" r="34" fill="#0a1d45"/>
+<ellipse cx="165" cy="190" rx="64" ry="42" fill="#f3f6fb"/>
+<path d="M105 196Q165 168 225 196M108 182Q165 156 222 182M112 208Q165 186 218 208" fill="none" stroke="#b9c9e2" stroke-width="3"/>
+<ellipse cx="165" cy="150" rx="20" ry="12" fill="#2a6ccf"/>
+<ellipse cx="160" cy="146" rx="6" ry="3" fill="#8fbcff" opacity=".7"/>
+</g>
+<!-- Safavid figure -->
+<g>
+<path d="M398 370Q402 292 475 280Q548 292 552 370Z" fill="#0a1d45"/>
+<path d="M460 282 475 330 490 282Z" fill="#1f8fa0"/>
+<rect x="462" y="250" width="26" height="34" fill="#0a1d45"/>
+<circle cx="475" cy="232" r="34" fill="#0a1d45"/>
+<path d="M461 200V112Q461 98 475 98Q489 98 489 112V200Z" fill="#c0392b"/>
+<path d="M468 104V198M475 99V198M482 104V198" stroke="#8e2219" stroke-width="2"/>
+<ellipse cx="475" cy="200" rx="54" ry="24" fill="#f3f6fb"/>
+<path d="M425 204Q475 186 525 204M430 194Q475 178 520 194" fill="none" stroke="#b9c9e2" stroke-width="3"/>
+</g>
+<!-- center -->
+<g transform="translate(320 210)">
+<path d="M0-30 9-9 30 0 9 9 0 30-9 9-30 0-9-9Z" fill="#cfb066"/>
+<path d="M-21-21 0-12 21-21 12 0 21 21 0 12-21 21-12 0Z" fill="#cfb066" opacity=".55"/>
+</g>
+<text x="320" y="272" text-anchor="middle" font-family="Amiri,serif" font-size="26" font-weight="700" fill="#cfe0ff">1514</text>
+<text x="320" y="294" text-anchor="middle" font-family="Source Serif 4,serif" font-size="14" fill="#cfe0ff">Chaldiran</text>
+</svg>
+<div class="capts">
+<div><b>Selim I</b>Ottoman sultan · Sunni<br>r. 1512–1520</div>
+<div><b>Ismail I</b>Safavid shah · Shia<br>r. 1501–1524</div>
+</div>
+</div>
+</div>
+<div class="rule"></div>
+<div class="cards">
+<a class="card" href="#part-1"><div class="n">Part I</div><h3>The Sultan's Faith</h3><p>How the Ottoman Empire became the defender of Sunni Islam, much like the Catholic Church in Europe.</p></a>
+<a class="card" href="#part-2"><div class="n">Part II</div><h3>The Shah's Revolution</h3><p>How Ismail I and the Safavids broke away and built a Shia empire, much like Luther and the Protestants.</p></a>
+<a class="card" href="#part-3"><div class="n">Part III</div><h3>Compare &amp; Contrast</h3><p>Sort the similarities and differences, then make your own case in writing.</p></a>
+</div>
+<div class="howto"><b>How to complete this assignment:</b> Read Parts I and II in order and answer each part's questions on your paper. In Part III, finish both sorting activities, then answer the final questions on your paper.</div>
+</section>
+
+<!-- shared reading styles -->
+<style>
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:clamp(18px,3vw,40px);align-items:start;margin-bottom:8px}
+.sec h2{font-size:clamp(26px,3.2vw,34px);color:var(--cobalt);margin:6px 0 12px}
+.sec h2 small{display:block;font-family:"Source Serif 4",serif;font-size:15px;color:var(--turq);font-weight:600;margin-bottom:4px}
+.txt{max-width:70ch}
+.side{display:grid;gap:14px}
+.conn{background:var(--tile);border:1px solid var(--line);border-radius:60px 60px 6px 6px/26px 26px 6px 6px;padding:24px 18px 16px;font-size:15px}
+.conn h3{font-size:19px;color:var(--turq);margin-bottom:6px;text-align:center}
+.conn p:last-child{margin:0}
+.terms{border:1px solid var(--gilt);border-radius:6px;padding:16px 18px;font-size:15px}
+.terms h3{font-size:20px;color:var(--cobalt);margin-bottom:8px}
+.terms dl{margin:0}.terms dt{font-weight:600;color:var(--ink)}.terms dd{margin:0 0 8px;color:var(--soft)}
+.qbox{margin-top:34px;background:linear-gradient(light-dark(#163a7a,#0b1d44),light-dark(#0f2b5e,#081633));color:#e8f0ff;border-radius:8px;padding:26px clamp(18px,3vw,34px);border:1px solid var(--gilt)}
+.qbox h2{font-size:28px;color:#fff;margin-bottom:4px}
+.qbox p{color:#bcd0f2;font-size:15px}
+.qbox ol{margin:12px 0 0;padding-left:1.4em}.qbox li{margin-bottom:10px}
+.red{color:var(--red);font-weight:600}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<!-- PART I -->
+<section class="page" id="part-1" aria-label="Part I">
+<div class="illum"><div class="kicker">Part I</div><h1>The Sultan's Faith: The Ottomans as Defenders of Sunni Islam</h1><p class="sub">By 1517, the Ottoman Empire was the most powerful institution in the world claiming to protect Sunni Islam.</p></div>
+
+<div class="sec"><div class="txt">
+<h2><small>Background</small>A Faith Divided</h2>
+<p>When the Prophet Muhammad died in 632, Muslims disagreed about who should lead them. Most believed the community should choose the best-qualified leader, called a <b>caliph</b>. They became <b>Sunni</b> Muslims, about 85 to 90 percent of Muslims today.</p>
+<p>A smaller group believed leadership belonged to Muhammad's cousin and son-in-law <b>Ali</b> and his descendants, called <b>imams</b>. They became <b>Shia</b> Muslims. In 1500, most Muslims from Turkey to Persia (modern Iran) were still Sunni.</p>
+</div><div class="side">
+<div class="terms"><h3>Words to know</h3><dl>
+<dt>Sunni</dt><dd>The majority branch of Islam</dd>
+<dt>Shia</dt><dd>The branch that follows Ali and his descendants</dd>
+<dt>Caliph</dt><dd>Successor to Muhammad as leader of all Muslims</dd>
+</dl></div>
+</div></div>
+
+<div class="sec"><div class="txt">
+<h2><small>Religion and government together</small>A Sunni Empire</h2>
+<p>The Ottomans began around 1300 as a small Turkish state. Their early rulers called themselves <b>ghazis</b>, warriors for the faith. In 1453, Mehmed II captured the Byzantine capital of Constantinople and renamed it <b>Istanbul</b>, making the Ottomans the most famous Muslim power in the world.</p>
+<p>The sultans built a ladder of religious officials. At the top was the chief religious scholar, later called the <b>Şeyhülislam</b>, who issued <b>fatwas</b> (rulings on Islamic law). Below him were the <b>ulema</b> (religious scholars) and <b>kadis</b> (judges who applied <b>sharia</b>). All of them were appointed and paid by the sultan, who was both head of the government and protector of the faith.</p>
+<p>Non-Muslim communities could worship if they paid a special tax. Muslims who rejected Sunni teaching, however, were treated as a dangerous threat.</p>
+</div><div class="side">
+<div class="terms"><h3>Words to know</h3><dl>
+<dt>Ghazi</dt><dd>A warrior for the faith</dd>
+<dt>Şeyhülislam</dt><dd>The highest Ottoman religious official</dd>
+<dt>Ulema</dt><dd>Muslim religious scholars</dd>
+<dt>Fatwa</dt><dd>An official ruling on Islamic law</dd>
+<dt>Sharia</dt><dd>Islamic law</dd>
+<dt>Heresy</dt><dd>Beliefs that religious authorities declare false</dd>
+</dl></div>
+</div></div>
+
+<div class="sec"><div class="txt">
+<h2><small>1512–1514</small>Selim I, "the Grim"</h2>
+<p>In the early 1500s, a new Shia movement led by Ismail I of Persia (Part II) was winning followers inside Ottoman Anatolia, and in 1511 a pro-Safavid rebellion broke out there. In 1512, <b>Selim</b> forced his father, Sultan Bayezid II, off the throne for being too weak to stop it. His harshness earned him the name <b>Yavuz</b>, "the Grim."</p>
+<p>Ottoman scholars issued fatwas declaring Ismail's followers <b>heretics</b>, making war against them a religious duty. Selim cracked down on suspected Safavid supporters in Anatolia; Ottoman-era accounts claim as many as 40,000 were killed or imprisoned, though historians debate the number.</p>
+</div><div class="side">
+<div class="conn"><h3>Key dates</h3><p><b>1453</b> Constantinople captured<br><b>1512</b> Selim takes the throne<br><b>1514</b> Selim defeats Ismail<br><b>1517</b> Selim captures Cairo</p></div>
+</div></div>
+
+<div class="sec"><div class="txt">
+<h2><small>1516–1517</small>Guardian of the Holy Cities</h2>
+<p>Selim next conquered the <b>Mamluk Sultanate</b> of Egypt and Syria, capturing Cairo in 1517. This gave the Ottomans <b>Mecca and Medina</b>, Islam's two holiest cities, and Selim took the title <b>Servant of the Two Holy Sanctuaries</b>. Later sultans also claimed to be <b>caliph</b>, leader of all Muslims.</p>
+<p>With the holy cities, the largest Muslim army, and a huge network of religious scholars, the Ottomans were now the strongest voice of Sunni Islam in the world.</p>
+</div></div>
+
+<div class="qbox"><h2>Part I questions</h2><p>Answer in complete sentences on your paper. You'll use these answers in Part III.</p><ol>
+<li>Which branch of Islam did the Ottomans follow, and was it the majority or the minority branch? Which holy places did they control after 1517?</li>
+<li>Describe the Ottoman ladder of religious leaders. Who chose and paid them, and how did Selim I himself become sultan?</li>
+<li>What did Ottoman scholars call Ismail's followers, and how did Selim treat them?</li>
+<li>How did the Ottomans treat people of other religions? How was that different from how they treated Shia Muslims?</li>
+</ol></div>
+</section>
+
+<!-- PART II -->
+<style>
+.tl{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--gilt)}
+.tl li{position:relative;padding:20px 14px 6px 0;font-size:15px;color:var(--soft)}
+.tl li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--cobalt);transform:rotate(45deg);border:2px solid var(--paper)}
+.tl li.hot::before{background:var(--red)}
+.tl b{display:block;font-family:Amiri,serif;font-size:22px;color:var(--cobalt);line-height:1.1}
+.tlwrap{margin:6px 0 34px}
+.tlwrap h2{font-size:26px;color:var(--cobalt);margin-bottom:6px}
+</style>
+<section class="page" id="part-2" aria-label="Part II">
+<div class="illum"><div class="kicker">Part II</div><h1>The Shah's Revolution: Ismail I and the Rise of the Safavids</h1><p class="sub">A teenage boy from a family of Sufi mystics conquered Persia, made Shia Islam its official religion, and challenged the Ottomans for leadership of the Muslim world.</p></div>
+
+<div class="tlwrap"><h2>Timeline</h2><ol class="tl">
+<li><b>1301</b>Safi al-Din leads a Sufi order in Ardabil</li>
+<li><b>1487</b>Ismail is born</li>
+<li class="hot"><b>1501</b>Ismail, about 14, crowned shah in Tabriz</li>
+<li><b>1508</b>Ismail captures Baghdad</li>
+<li><b>1511</b>Pro-Safavid revolt in Ottoman Anatolia</li>
+<li class="hot"><b>1514</b>Ottomans defeat Ismail at Chaldiran</li>
+<li><b>1524</b>Ismail dies at age 36</li>
+<li><b>1555</b>Peace of Amasya sets the border</li>
+</ol></div>
+
+<div class="sec"><div class="txt">
+<h2><small>Roots</small>From Sufi Order to Holy Army</h2>
+<p>The Safavids take their name from <b>Safi al-Din</b>, a <b>Sufi</b> (Muslim mystic) teacher in northwest Persia around 1300. In the 1400s, his descendants turned his religious order into a <b>Shia</b> movement with an army.</p>
+<p>Its warriors were Turkish tribesmen from Anatolia and Azerbaijan, many living in Ottoman lands. They wore a red cap with twelve folds, one for each Shia imam, and were called the <b class="red">Qizilbash</b> (kuh-zul-BAHSH), "red heads."</p>
+</div><div class="side">
+<div class="terms"><h3>Words to know</h3><dl>
+<dt>Sufi</dt><dd>A Muslim mystic who seeks a personal experience of God</dd>
+<dt>Qizilbash</dt><dd>"Red heads": the Safavids' devoted tribal warriors</dd>
+<dt>Shah</dt><dd>The Persian title for king</dd>
+<dt>Twelver Shi'ism</dt><dd>The largest Shia branch, which honors twelve imams</dd>
+</dl></div>
+</div></div>
+
+<div class="sec"><div class="txt">
+<h2><small>1488–1501</small>The Boy Shah</h2>
+<p>Ismail's father was killed in battle when Ismail was a baby, and loyal followers hid him in northern Persia. At about 12, he came out of hiding and called the Qizilbash to fight for him. In 1501, he captured <b>Tabriz</b> and was crowned <b>shah</b> at about 14.</p>
+<p>He immediately declared <b>Twelver Shi'ism</b> the official religion of his state, even though most of his subjects were Sunni.</p>
+</div></div>
+
+<div class="sec"><div class="txt">
+<h2><small>Building a Shia state</small>Conversion by Order</h2>
+<p>Ismail ordered mosques to use Shia prayers and required people to publicly curse the first three caliphs, whom Sunnis honor. Sunni scholars who refused were driven out or killed. He brought in Shia scholars from Arab lands to teach the new faith and run the courts. Over the next century, Persia became mostly Shia, as Iran remains today.</p>
+</div></div>
+
+<div class="sec"><div class="txt">
+<h2><small>Spreading the message</small>The Poet-King</h2>
+<p>Ismail wrote poetry in Turkish, the everyday language of his followers, under the pen name <b>Khata'i</b>. His poems described him as filled with God's divine light, and many followers believed he was semi-divine and could not be defeated.</p>
+<p>Safavid preachers spread this message into Ottoman Anatolia, where many Turkish tribes resented Ottoman rule. To the Ottomans, Ismail was not just a rival king but a religious revolution inside their own empire.</p>
+</div></div>
+
+<div class="sec"><div class="txt">
+<h2><small>August 23, 1514</small>The Battle of Chaldiran</h2>
+<p>Selim I marched east with an army that had what the Qizilbash lacked: <b>cannons</b> and <b>Janissaries</b>, elite infantry with muskets. At <b>Chaldiran</b>, the Qizilbash cavalry charged into gunfire and were cut down. Ismail was reportedly wounded and barely escaped. Selim briefly took Tabriz and kept eastern Anatolia.</p>
+<p>The defeat shattered Ismail's image as an unbeatable holy leader, and he never led an army again. But his empire and his faith survived. The <b>Peace of Amasya</b> in 1555 finally drew a border between a Sunni Ottoman Empire and a Shia Persia.</p>
+</div><div class="side">
+<div class="terms"><h3>Words to know</h3><dl>
+<dt>Janissaries</dt><dd>Elite Ottoman infantry, many armed with guns</dd>
+<dt>Chaldiran</dt><dd>The 1514 battle where Selim defeated Ismail</dd>
+</dl></div>
+</div></div>
+
+<div class="qbox"><h2>Part II questions</h2><p>Answer in complete sentences on your paper. You'll use these answers in Part III.</p><ol>
+<li>Who did Ismail challenge? What was his position, and how did he use it to spread his faith?</li>
+<li>What did Ismail make the official religion of Persia? Were people allowed to choose their own beliefs? Give an example.</li>
+<li>How did Ismail spread his message to ordinary people? What language did he write in, and why did that matter?</li>
+<li>What happened at Chaldiran, and what agreement finally settled the conflict? In what year?</li>
+</ol></div>
+</section>
+
+<!-- PART III -->
+<style>
+.act{margin-bottom:38px}
+.act h2{font-size:clamp(26px,3.2vw,34px);color:var(--cobalt)}
+.act .lead{color:var(--soft);max-width:70ch}
+.score{font-size:15px;color:var(--turq);font-weight:600;margin:4px 0 12px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;padding:14px;background:var(--tile);border:1px dashed var(--line);border-radius:8px}
+.pool:empty::after{content:"All statements sorted. Well done.";color:var(--ok);font-weight:600}
+.chip{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--cobalt);border-radius:6px;padding:10px 12px;font-size:15px;line-height:1.35;cursor:grab;text-align:left;min-height:44px;max-width:100%;box-shadow:0 1px 2px #0002}
+.chip.sel{outline:3px solid var(--turq);border-left-color:var(--turq)}
+.chip.bad{animation:shake .4s;border-left-color:var(--red)}
+.chip.done{cursor:default;border-left-color:var(--ok);width:100%}
+.chip.done small{display:block;color:var(--soft);margin-top:4px;font-size:14px}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.col{border:1px solid var(--line);border-radius:90px 90px 8px 8px/40px 40px 8px 8px;padding:30px 12px 12px;min-height:220px;background:var(--paper);display:flex;flex-direction:column;gap:8px;transition:background .2s,border-color .2s}
+.col.both{background:var(--tile)}
+.col.over,.col.ready{border-color:var(--turq);background:light-dark(#dff2f4,#123a48)}
+.col h3{font-size:21px;color:var(--cobalt);text-align:center;margin-bottom:6px}
+.col .drop{font:inherit;font-size:14px;border:1px dashed var(--line);background:transparent;border-radius:6px;padding:8px;min-height:44px;cursor:pointer;color:var(--soft)}
+.fb{margin-top:12px;min-height:28px;font-size:16px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.reset{margin-top:10px;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:15px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.col{min-height:0}}
+</style>
+<section class="page" id="part-3" aria-label="Part III">
+<div class="illum"><div class="kicker">Part III</div><h1>Compare &amp; Contrast: How Far Does the Comparison Go?</h1><p class="sub">Sort each statement into the right column. Drag it, or tap a statement and then tap a column. Correct answers stay in place with an explanation; wrong answers bounce back so you can try again.</p></div>
+
+<div class="act" id="actA"></div>
+<div class="rule"></div>
+<div class="act" id="actB"></div>
+
+<div class="qbox"><h2>Make your case</h2><p>Use what you sorted above. Answer in complete sentences on your paper, with at least one specific example for each.</p><ol>
+<li>In what two ways was the Ottoman Empire most like the Catholic Church?</li>
+<li>What was the biggest difference between Ottoman religious authority and Catholic religious authority? Why does it matter?</li>
+<li>Compare how Luther and Ismail spread their beliefs. Which method do you think was more effective, and why?</li>
+<li>Overall, is it fair to call the Safavid break with the Ottomans "Islam's Reformation"? Explain one way the comparison works and one way it breaks down.</li>
+</ol></div>
+</section>
+
+</main>
+
+<script>
+{
+const ROUNDS=[
+{id:"actA",title:"The Defenders: Ottoman Empire vs. Catholic Church",lead:"Does each statement describe the Ottoman Empire, the Catholic Church, or both?",cols:["Ottoman Empire only","Both","Catholic Church only"],cards:[
+["Belonged to the biggest branch of its religion","b","Most Muslims were Sunni, and most Christians in Western Europe were Catholic."],
+["Called people with different beliefs heretics","b","The Ottomans called Ismail's followers heretics. The Church called Luther a heretic."],
+["Had a ladder of religious leaders, from the top down","b","Pope, bishops, and priests in the Church. Şeyhülislam, scholars, and judges in the Ottoman Empire."],
+["Controlled its religion's most important holy places","b","The Ottomans held Mecca and Medina. The pope ruled Rome."],
+["The ruler of the government chose and paid the religious leaders","o","The sultan appointed and paid Ottoman religious leaders. The Church ran itself, apart from Europe's kings."],
+["Let people of other religions worship if they paid a tax","o","The Ottomans allowed non-Muslim communities to worship in exchange for a special tax."],
+["Its leader was elected by cardinals","c","Cardinals elect the pope. Ottoman sultans inherited the throne."],
+["Sold indulgences to raise money","c","Luther attacked the sale of indulgences in 1517."]
+]},
+{id:"actB",title:"The Challengers: Ismail I vs. Martin Luther",lead:"Does each statement describe Ismail I, Martin Luther, or both?",cols:["Ismail I only","Both","Martin Luther only"],cards:[
+["Challenged the most powerful religious leaders of his time","b","Ismail challenged the Ottomans. Luther challenged the pope."],
+["Wrote religious poems or songs in everyday language","b","Ismail wrote poems in Turkish. Luther wrote hymns in German."],
+["His beliefs became the official religion of a state","b","Shia Islam became official in Persia. Lutheranism became official in many German states."],
+["His split was made official by a peace treaty in 1555","b","The Peace of Amasya for Ismail's split; the Peace of Augsburg for Luther's."],
+["Became king and used an army to spread his faith","i","Ismail was crowned shah and led the Qizilbash into battle."],
+["Forced people to convert","i","Ismail made a mostly Sunni Persia convert to Shia Islam."],
+["Was a monk and a teacher","l","Luther was a monk and a professor at the University of Wittenberg."],
+["Used the printing press to spread his ideas","l","Printed pamphlets carried Luther's ideas across Europe."]
+]}];
+const KEYS=[["o","b","c"],["i","b","l"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function build(r,ri){
+  const box=document.getElementById(r.id);
+  const st={sel:null,first:0,tried:new Set(),placed:0};
+  box.innerHTML=`<h2>${esc(r.title)}</h2><p class="lead">${esc(r.lead)}</p><div class="score"></div>
+  <div class="pool">${shuffle(r.cards.map((c,i)=>i)).map(i=>`<button class="chip" draggable="true" data-i="${i}">${esc(r.cards[i][0])}</button>`).join("")}</div>
+  <div class="cols">${r.cols.map((c,k)=>`<div class="col${k==1?" both":""}" data-k="${KEYS[ri][k]}"><h3>${esc(c)}</h3><button class="drop" type="button">Place selected here</button></div>`).join("")}</div>
+  <div class="fb" aria-live="polite"></div><button class="reset" type="button">Start this sort over</button>`;
+  const pool=box.querySelector(".pool"),fb=box.querySelector(".fb"),sc=box.querySelector(".score");
+  const upd=()=>{sc.textContent=`${st.placed} of ${r.cards.length} sorted · ${st.first} correct on the first try`};
+  upd();
+  const clearSel=()=>{box.querySelectorAll(".chip.sel").forEach(c=>c.classList.remove("sel"));box.querySelectorAll(".col.ready").forEach(c=>c.classList.remove("ready"));st.sel=null};
+  const place=(chip,col)=>{
+    if(!chip||chip.classList.contains("done"))return;
+    const i=+chip.dataset.i,card=r.cards[i];
+    if(col.dataset.k===card[1]){
+      if(!st.tried.has(i))st.first++;
+      st.placed++;chip.classList.remove("sel","bad");chip.classList.add("done");chip.draggable=false;chip.disabled=true;
+      chip.innerHTML=`${esc(card[0])}<small>${esc(card[2])}</small>`;
+      col.appendChild(chip);fb.className="fb ok";fb.textContent="Correct! "+card[2];
+      if(st.placed===r.cards.length)fb.textContent=`All sorted! You got ${st.first} of ${r.cards.length} right on the first try.`;
+    }else{
+      st.tried.add(i);chip.classList.remove("bad");void chip.offsetWidth;chip.classList.add("bad");
+      fb.className="fb no";fb.textContent=`Not quite. "${card[0]}" doesn't belong in "${col.querySelector("h3").textContent}." Look back at Parts I and II and try again.`;
+    }
+    clearSel();upd();
+  };
+  box.addEventListener("click",e=>{
+    const chip=e.target.closest(".chip:not(.done)");
+    if(chip){const was=chip===st.sel;clearSel();if(!was){st.sel=chip;chip.classList.add("sel");box.querySelectorAll(".col").forEach(c=>c.classList.add("ready"))}return}
+    const col=e.target.closest(".col");
+    if(col&&st.sel)place(st.sel,col);
+    if(e.target.closest(".reset"))build(r,ri);
+  });
+  box.addEventListener("dragstart",e=>{const chip=e.target.closest(".chip:not(.done)");if(!chip)return;st.sel=chip;e.dataTransfer.setData("text/plain",chip.dataset.i);e.dataTransfer.effectAllowed="move"});
+  box.querySelectorAll(".col").forEach(col=>{
+    col.addEventListener("dragover",e=>{e.preventDefault();col.classList.add("over")});
+    col.addEventListener("dragleave",()=>col.classList.remove("over"));
+    col.addEventListener("drop",e=>{e.preventDefault();col.classList.remove("over");const i=e.dataTransfer.getData("text/plain");place(pool.querySelector(`.chip[data-i="${i}"]`)||st.sel,col)});
+  });
+}
+ROUNDS.forEach(build);
+
+const pages=["home","part-1","part-2","part-3"];
+function route(){
+  const id=pages.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
+  document.querySelectorAll(".top a").forEach(a=>{if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
