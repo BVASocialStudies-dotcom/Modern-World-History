@@ -1075,9 +1075,7 @@ function renderWon(r){
       <div class="panel orn" style="margin-top:18px"><h2>Your decisions</h2>${decisionLog(r)}</div>
     </div>
     <div class="side"><div class="panel orn" style="text-align:center"><small class="muted">Power score</small><div class="display" style="font-size:54px;color:var(--gold)">${pct}%</div>${kRadar(r,320)}</div>
-      <div class="panel orn"><h2>Which of your decisions did the most to centralize power?</h2><p class="muted" style="margin:0 0 10px;font-size:14px">Name the real ruler who made a similar choice, and explain one cost of that decision.</p>
-        <textarea id="reign-reflect" aria-label="Your answer">${esc(r.reflection||'')}</textarea>
-        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap"><button class="btn" data-action="restart-reign">Rule again</button><button class="btn primary" data-action="reset-all">Reset the game</button></div></div></div></div></div>`;
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap"><button class="btn" data-action="restart-reign">Rule again</button><button class="btn primary" data-action="reset-all">Reset the game</button></div></div></div></div>`;
 }
 
 function renderReign(){
