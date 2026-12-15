@@ -896,9 +896,9 @@ const SCEN = [
   {role:'Noble', who:'The duke of the northern hills', art:'noble', title:'The duke behind his walls', parallel:'spain',
    text:'The duke rules the northern hills from three stone castles. He keeps his own army, charges tolls to every merchant on his roads, and ignores your royal judges. Every other noble is watching to see what you do.',
    choices:[
-    {text:'Send the royal army and its cannons to tear down his castles.', d:{central:2,military:1,unrest:2},
+    {text:'Send the royal army and its cannons to tear down his castles.', d:{central:2,military:1,taxes:1,unrest:2},
      result:'Your cannons crack his walls in a week. The duke surrenders, and other nobles quietly stop building towers — but many of them now fear and resent you.'},
-    {text:'Make him a royal councilor if he hands his tolls over to the crown.', d:{central:1,taxes:1,unrest:-1},
+    {text:'Make him a royal councilor if he hands his tolls over to the crown.', d:{central:1,taxes:2,unrest:-1},
      result:'The duke accepts the honor, and the tolls flow to your treasury. But he still has his army, and now he sits close to the throne.'},
     {text:'Let him keep his tolls in exchange for an oath of loyalty.', d:{central:-1,unrest:-1},
      result:'The oath costs him nothing. Within a year, two more nobles start charging their own tolls.'}],
@@ -906,7 +906,7 @@ const SCEN = [
   {role:'General', who:'The commander of the nobles’ troops', art:'janissary', title:'An army you don’t control', parallel:'ottoman',
    text:'Your army is made of soldiers that nobles lend you for a few months each year. Their commander warns that the nobles will call their men home unless you give them more land. You need an army that answers only to you.',
    choices:[
-    {text:'Create a permanent, paid infantry armed with guns and loyal only to you.', d:{military:3,central:1,unrest:1},
+    {text:'Create a permanent, paid infantry armed with guns and loyal only to you.', d:{military:4,central:1,bureaucracy:1,unrest:1},
      result:'Your new soldiers drill all year and master the musket. They answer only to you — but you will need steady taxes to pay them, and the nobles resent losing their role.'},
     {text:'Hire foreign mercenaries for the next war.', d:{military:1,unrest:1},
      result:'The mercenaries fight well while they are paid. When your payments run late, they loot one of your own towns.'},
@@ -918,7 +918,7 @@ const SCEN = [
    choices:[
     {text:'Execute him for treason and abolish the office of chancellor.', d:{central:3,bureaucracy:1,unrest:2},
      result:'With no chancellor, every ministry now reports straight to you. But the hunt for his allies spreads fear through the government for years.'},
-    {text:'Split his job among six ministers who each report to you.', d:{central:2,bureaucracy:2},
+    {text:'Split his job among six ministers who each report to you.', d:{central:2,bureaucracy:3,law:1},
      result:'No single official can block you now. You have far more paperwork to read, but you see everything.'},
     {text:'Keep him — he runs the government well.', d:{bureaucracy:1,central:-2},
      result:'The government runs smoothly — for the chancellor. You learn about decisions only after he has made them.'}],
@@ -926,7 +926,7 @@ const SCEN = [
   {role:'Noble', who:'The great landholders', art:'noble', title:'The fields nobody counts', parallel:'mughal',
    text:'Your treasury is nearly empty. The great landholders hide fields from your tax collectors and pay whatever amount they choose. Without money, you cannot pay soldiers or officials.',
    choices:[
-    {text:'Measure every field and set taxes by the average harvest, collected in cash by royal officials.', d:{taxes:3,bureaucracy:1,unrest:1},
+    {text:'Measure every field and set taxes by the average harvest, collected in cash by royal officials.', d:{taxes:4,bureaucracy:2,unrest:1},
      result:'The survey takes years and the landholders complain, but tax money now flows in steadily and predictably.'},
     {text:'Let the landholders collect taxes themselves and send you a share.', d:{taxes:1,central:-1},
      result:'Money arrives with less effort, but the landholders keep most of it and decide who pays.'},
@@ -936,9 +936,9 @@ const SCEN = [
   {role:'Noble', who:'The lords of the old courts', art:'noble', title:'A different law in every valley', parallel:'ottoman',
    text:'Every region of your kingdom follows its own customs, judged by local lords. A thief hanged in one valley goes free in the next. When your royal judges arrive, the lords’ courts refuse to recognize them.',
    choices:[
-    {text:'Issue one royal law code for the whole kingdom, enforced by royal judges.', d:{law:3,central:1,unrest:1},
+    {text:'Issue one royal law code for the whole kingdom, enforced by royal judges.', d:{law:4,central:1,bureaucracy:1,unrest:1},
      result:'Writing the code takes your scholars years, but soon the same crime brings the same punishment everywhere. The lords lose one of their oldest powers.'},
-    {text:'Allow local laws, but let anyone appeal to a royal court.', d:{law:2},
+    {text:'Allow local laws, but let anyone appeal to a royal court.', d:{law:3},
      result:'People begin bringing their cases to your judges. Slowly, the royal courts become the ones that matter.'},
     {text:'Leave the lords’ courts alone.', d:{law:-1,unrest:-1},
      result:'The lords are pleased, but your laws stop at the edge of their lands.'}],
@@ -946,7 +946,7 @@ const SCEN = [
   {role:'General', who:'Your victorious general', art:'soldier', title:'The hero who wants a province', parallel:'ottoman',
    text:'Your general has just won a great victory. His soldiers cheer his name, and he asks for the conquered province as his family’s land forever. Saying no could anger his army; saying yes could create a new rival.',
    choices:[
-    {text:'Pay him with the taxes from land he holds only while he serves you. His sons inherit nothing.', d:{military:1,central:2,unrest:1},
+    {text:'Pay him with the taxes from land he holds only while he serves you. His sons inherit nothing.', d:{military:2,central:2,taxes:1,unrest:1},
      result:'The general grumbles but accepts. His wealth depends on your favor, and when he retires, the land returns to the crown.'},
     {text:'Grant him the province for his family forever.', d:{military:1,central:-2,unrest:-1},
      result:'He is grateful today. In twenty years, his grandson will be a duke with an army of his own.'},
@@ -956,7 +956,7 @@ const SCEN = [
   {role:'Official', who:'The governor of the eastern province', art:'official', title:'The governor who keeps the money', parallel:'mughal',
    text:'The governor of your eastern province collects taxes but sends you less every year. He has built himself a palace and hired his own guards, and his officials call him “the little king.”',
    choices:[
-    {text:'Split the job: a governor commands the troops, a separate finance officer handles money, both report to you, and both are moved every few years.', d:{central:2,bureaucracy:2},
+    {text:'Split the job: a governor commands the troops, a separate finance officer handles money, both report to you, and both are moved every few years.', d:{central:2,bureaucracy:2,taxes:2},
      result:'No one stays long enough or holds enough power to rebel. Taxes from the east return to normal.'},
     {text:'Execute him in public as a warning.', d:{central:1,unrest:2},
      result:'Other governors send their taxes on time — for now. The next governor rules the same way, just more carefully.'},
@@ -971,7 +971,7 @@ const allGraded = () => STATES.every(s=>gradedCount(s.id)===STATS.length);
 const segBar = v => `<span class="segs">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span>`;
 const kTotal = r => STATS.reduce((t,k)=>t+r.stats[k.key],0);
 const kPct = r => Math.round(kTotal(r)/(STATS.length*10)*100);
-const ratingFor = p => p>=60?'A powerful, centralized state': p>=48?'A strong but divided state': p>=34?'A kingdom still ruled by its nobles':'A crown in name only';
+const ratingFor = p => p>=80?'A powerful, centralized state': p>=65?'A strong but divided state': p>=50?'A kingdom still ruled by its nobles':'A crown in name only';
 const statName = k => k==='unrest' ? 'Unrest' : STATS.find(s=>s.key===k).name;
 
 function kingdomRows(r){
