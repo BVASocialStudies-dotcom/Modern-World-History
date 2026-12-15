@@ -43,11 +43,23 @@ header b{font-family:"IM Fell English",serif;font-weight:400;font-size:22px;colo
 <style>
 main{max-width:980px;margin:0 auto;padding:16px 16px 60px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,26px)}
-.hero{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:center}.hero img{width:100%;height:auto;display:block}@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{max-width:200px;margin:0 auto}}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}.hero img{width:100%;height:auto;display:block}@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{max-width:200px;margin:0 auto}}
 ol.howto{padding-left:1.4em;margin:0 0 1em}ol.howto li{margin-bottom:8px}ol.howto b{color:var(--gold)}
 .side{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;align-items:center;margin:16px 0}.side img{width:100%;height:auto;display:block;border-radius:6px}@media(max-width:700px){.side{grid-template-columns:minmax(0,1fr)}}
 figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .big{display:block;font-size:22px;line-height:1.3}.steps .step{padding:10px 12px}
+.two-img{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start;max-width:640px}.two-img img{height:180px;object-fit:cover}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:14px 0}
+.fb{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.4}
+.fb b{display:block;color:var(--gold);font-size:18px;margin-bottom:2px}
+.fb.end{border:2px solid var(--gold)}
+.fa{text-align:center;color:var(--gold);font-size:24px;line-height:1}.fa::before{content:'↓'}
+@media(min-width:700px){
+ .flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:6px 0}
+ .f1{grid-area:1/1}.a1{grid-area:1/2}.f2{grid-area:1/3}.a2{grid-area:1/4}.f3{grid-area:1/5}
+ .a3{grid-area:2/5}.f4{grid-area:3/5}.a4{grid-area:3/4}.f5{grid-area:3/3}.a5{grid-area:3/2}.f6{grid-area:3/1}
+ .fb{height:100%}.fa.r::before{content:'→'}.fa.l::before{content:'←'}
+}
 .kicker{color:var(--gold);font-style:italic;margin-bottom:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:8px;border:2px solid var(--gold);background:var(--gold);color:#0d1b2e;font-weight:700;cursor:pointer}
 .btn.alt{background:transparent;color:var(--gold)}
@@ -287,12 +299,13 @@ V.home = () => { move('paris'); return `<div class="card hero">
   <img src="${PAUL}" alt="Portrait of Paul, a merchant, seated at a table with a letter and a vase of carnations" width="269" height="304">
   <div><p class="kicker">A history game · Europe, 1471–1524</p>
   <h1>The Legacy of the Renaissance</h1>
-  <p>Paul is a merchant from Paris. Every year he travels over the Alps mountains to Venice to buy goods, then brings them home to sell for a profit.</p>
+  <p>Meet <b>Paul</b>, a French merchant living in Paris in the 1470s.</p>
+  <p>Paul was born a <b>commoner</b>, not a noble. But his family is not poor. They are not peasants tied to the land, working fields for a lord. They live in the city and earn their living through trade. They have enough to live comfortably, but they are not wealthy.</p>
+  <p>Paul wants more. Every year he travels over the Alps to <b>Venice</b>, the richest trading city in Europe, to buy spices, silk and glass. Then he brings them home to sell in Paris for a profit. If he is smart and a little lucky, trade could make his family rich.</p>
   <div class="row"><button class="btn" data-go="prologue">Start Part 1</button></div></div></div>`; };
 
-V.prologue = () => `<div class="card hero">
-  <img src="${PAUL}" alt="Portrait of Paul, a merchant" width="269" height="304">
-  <div><h2>How to play</h2>
+V.prologue = () => { move('paris'); return `<div class="card">
+  <h2>How to play</h2>
   <ol class="howto">
     <li><b>Travel:</b> Paul leaves Paris with his money.</li>
     <li><b>Choose:</b> Something goes wrong. You decide what Paul does.</li>
@@ -301,7 +314,7 @@ V.prologue = () => `<div class="card hero">
   </ol>
   <p>Paul starts with <b>${d(START)}</b>. A ducat was a gold coin from Venice.</p>
   <p class="small">Prices in this game are made up to keep it simple.</p>
-  <div class="row"><button class="btn" data-go="intro">Start Round 1</button></div></div></div>`;
+  <div class="row"><button class="btn" data-go="intro">Start Round 1</button></div></div>`; };
 
 V.intro = () => { move('paris'); S.rec = {r:S.r+1, yr:R().yr, start:S.purse+S.letter, lost:0, fee:0, spent:0, rev:0, cost:0, end:0}; S.flags={}; S.cart={};
   const lc = R().mode==='letter', p2 = S.part===2;
@@ -415,51 +428,49 @@ V.final = () => { move('paris'); const L=S.ledger, net=S.purse-REPAY;
   <div class="row"><button class="btn" data-go="medici">Meet the Medici</button></div></div>`; };
 
 const MED = [
- {t:'The Medici', h:`<h2>The Medici</h2>
-  <p>The Medici were a banking family from <b>Florence</b>, Italy. <b>Giovanni de' Medici</b> founded the Medici Bank in <b>1397</b>. His son <b>Cosimo</b> used the family's wealth to control Florence's government from behind the scenes.</p>
-  <h3>The Medici Bank</h3>
-  <p>In the 1400s it was the <b>biggest bank in Europe</b>, with offices from Rome to London. Its top customer was the <b>pope</b>. Its <b>letters of credit</b> let merchants like Paul move money without carrying gold.</p>
-  <h3>Lorenzo the Magnificent</h3>
-  <p><b>Lorenzo de' Medici</b> (1449–1492), Cosimo's grandson, led Florence from age 20. He was a skilled politician and poet, but a poor banker, and the bank weakened under him.</p>
-  <h3>The fall</h3>
-  <p>Kings borrowed from the bank and never paid it back. In <b>1494</b>, the Medici were driven out of Florence and the bank collapsed.</p>
-  <div class="timeline">
-   <div><b>1397</b><span>The Medici Bank begins</span></div>
-   <div><b>1434</b><span>Cosimo takes control of Florence</span></div>
-   <div><b>1469</b><span>Lorenzo takes over</span></div>
-   <div><b>1494</b><span>The bank collapses</span></div>
-  </div>`},
- {t:'Patrons of the arts', h:`<h2>Patrons of the arts</h2>
-  <p>A <b>patron</b> pays artists, builders and scholars to create their work. The Medici were the most famous patrons of the Renaissance.</p>
-  <h3>Buildings</h3>
-  <div class="side"><figure><img src="${SANLOR}" alt="Colorful marble walls, statues and a dome inside a Medici chapel at San Lorenzo" width="800" height="450"><figcaption>The Chapel of the Princes at San Lorenzo, the Medici burial chapel.</figcaption></figure>
-  <p>Cosimo paid to rebuild the church of <b>San Lorenzo</b>, designed by <b>Brunelleschi</b>, which became the family church. He also built the grand <b>Medici Palace</b>.</p></div>
-  <h3>Painting and sculpture</h3>
-  <p>The Medici hired <b>Donatello</b>, <b>Botticelli</b> and <b>Fra Angelico</b>, some of the greatest artists of their time.</p>
-  <h3>Training young artists</h3>
-  <div class="side"><figure><img src="${DAVID}" alt="Close view of Michelangelo's marble statue of David" width="800" height="533"><figcaption>Michelangelo's <i>David</i> (1501–1504), carved for the city of Florence.</figcaption></figure>
-  <p>Lorenzo invited a teenage <b>Michelangelo</b> to live and train in the Medici Palace. Michelangelo went on to carve the famous <i>David</i>.</p></div>
-  <h3>Books and learning</h3>
-  <p>The Medici collected ancient books, opened a library, and paid scholars to translate the Greek philosopher <b>Plato</b>.</p>
-  <h3>Why?</h3>
-  <p>Art showed off the family's <b>power</b>, made <b>Florence</b> famous, and helped make up for lending money, which the Church called a <b>sin</b>.</p>`},
- {t:'Trade, banking and the Renaissance', h:`<h2>How trade and banking grew the Renaissance</h2>
-  <p>The Renaissance began in northern Italy because its cities were the richest trading and banking centers in Europe.</p>
+ {t:'The Medici Bank', h:`<h2>The rise of the Medici Bank</h2>
+  <p>The Medici were a family from <b>Florence</b>, Italy. In <b>1397</b>, <b>Giovanni de' Medici</b> founded the Medici Bank. His son <b>Cosimo</b> turned it into the <b>biggest bank in Europe</b>.</p>
+  <h3>How the bank grew</h3>
   <ol class="howto">
-   <li><b>Trade:</b> Italian merchants bought spices and silk from the Middle East and sold them across Europe, just like Paul.</li>
-   <li><b>Banking:</b> Tools like letters of credit and careful bookkeeping let money move safely, and bankers like the Medici grew very rich.</li>
-   <li><b>Patronage:</b> Rich families competed to pay for the best art, buildings and learning.</li>
-   <li><b>New ideas:</b> Trade brought ancient Greek books, Arabic science and the numbers 0–9 into Europe.</li>
-   <li><b>Spreading north:</b> Trade routes, bankers like the Fuggers, and the printing press carried the Renaissance across Europe.</li>
-  </ol>`},
+   <li><b>Branches:</b> The bank opened offices in cities like Rome, Venice, Milan, Lyon, Bruges and London.</li>
+   <li><b>The pope:</b> Its biggest customer was the Church. The bank collected Church money from all over Europe and moved it to Rome.</li>
+   <li><b>Letters of credit:</b> Merchants like Paul could deposit money in one city and collect it in another, without carrying gold.</li>
+   <li><b>Loans and currency exchange:</b> The bank lent money and traded one kind of coin for another, earning fees each time.</li>
+   <li><b>Careful records:</b> Clerks used double-entry bookkeeping to track every ducat.</li>
+  </ol>
+  <h3>Money becomes power</h3>
+  <p>Cosimo used the bank's wealth to win friends and place allies in government. From <b>1434</b>, the Medici ran Florence from behind the scenes.</p>`},
+ {t:'Lorenzo the Magnificent', h:`<h2>Lorenzo the Magnificent</h2>
+  <p><b>Lorenzo de' Medici</b> (1449–1492), Cosimo's grandson, took control of the family and the bank in <b>1469</b>, at age 20. People called him <b>"the Magnificent"</b> because he spent so lavishly.</p>
+  <div class="side two-img"><figure><img src="${SANLOR}" alt="Colorful marble walls, statues and a dome inside a Medici chapel at San Lorenzo" width="800" height="450"><figcaption>The Medici chapel at San Lorenzo, the family church.</figcaption></figure><figure><img src="${DAVID}" alt="Close view of Michelangelo's marble statue of David" width="800" height="533"><figcaption>Michelangelo's <i>David</i>. Michelangelo trained in Lorenzo's household.</figcaption></figure></div>
+  <h3>Spending on art</h3>
+  <p>Lorenzo paid artists like <b>Botticelli</b>, collected ancient statues and books, and brought a teenage <b>Michelangelo</b> to live and train in the Medici Palace. Art made Florence famous and showed off the family's power.</p>
+  <h3>Bankrupting the bank</h3>
+  <p>Lorenzo cared more about art and politics than business. He spent the bank's money freely, while its managers made bad loans to kings who never paid them back. He even used Florence's public money to cover family debts. In <b>1494</b>, two years after Lorenzo died, the Medici were driven out of Florence and the bank collapsed.</p>`},
+ {t:'Trade, banking and the Renaissance', h:`<h2>How trade and banking grew the Renaissance</h2>
+  <div class="flow">
+   <div class="fb f1"><b>Trade</b>Merchants like Paul buy goods in Venice and sell them across Europe.</div>
+   <div class="fa r a1"></div>
+   <div class="fb f2"><b>Profits</b>Trade makes Italian merchants rich.</div>
+   <div class="fa r a2"></div>
+   <div class="fb f3"><b>Banking</b>Banks like the Medici Bank move money with letters of credit and loans.</div>
+   <div class="fa d a3"></div>
+   <div class="fb f4"><b>Rich bankers</b>Bankers grow even richer and gain political power.</div>
+   <div class="fa l a4"></div>
+   <div class="fb f5"><b>Patronage</b>Families like the Medici pay artists, architects and scholars.</div>
+   <div class="fa l a5"></div>
+   <div class="fb f6 end"><b>Renaissance</b>Art and new ideas flourish in Italy and spread across Europe.</div>
+  </div>
+  <div class="note"><b>Trade also carried ideas:</b> merchants brought back ancient Greek books, Arabic science and the numbers 0–9, which fed the Renaissance too.</div>`},
  {t:'Questions', h:`<h2>Questions</h2><p>Answer on your own paper in complete sentences.</p>
   <ol class="q">
    <li>Why was it dangerous for Paul to carry gold coins? Give two examples from the game.</li>
    <li>Explain how a letter of credit works.</li>
    <li>Compare Rounds 1–3 with Rounds 4–5. Was the letter of credit worth the fee? Why?</li>
-   <li>How did banking help the Medici gain power in Florence?</li>
-   <li>Describe two ways the Medici supported the arts. Why would a banking family spend so much money on art?</li>
-   <li>Explain how trade and banking helped the Renaissance grow. Use Paul's story in your answer.</li>
+   <li>Describe two ways the Medici Bank grew to become the biggest bank in Europe.</li>
+   <li>How did the Medici use their bank's wealth to gain power in Florence?</li>
+   <li>How did Lorenzo the Magnificent's spending help lead to the collapse of the Medici Bank?</li>
+   <li>Use the flowchart to explain how trade and banking led to the Renaissance. Include Paul's story in your answer.</li>
   </ol>`, end:`<button class="btn" id="toP2">Go to Part 2</button>`}
 ];
 function tabsView(list, kicker, screen){ const m=list[S.tab];
@@ -524,23 +535,40 @@ V.final2 = () => { move('paris'); const L=S.ledger.filter(x=>x.part===2), ok=S.p
 
 const FUG = [
  {t:'Jakob Fugger', h:`<h2>Jakob Fugger, "the Rich"</h2>
-  <p><b>Jakob Fugger</b> (1459–1525) was a banker from <b>Augsburg</b>, Germany. He learned trade and bookkeeping as a young man in <b>Venice</b>.</p>
-  <h3>How he got rich</h3>
-  <p>Jakob lent money to rulers. In return, they gave him control of their <b>silver and copper mines</b>. He became the richest man in Europe.</p>
-  <h3>Banker to the powerful</h3>
-  <p>In <b>1519</b>, Fugger money paid the bribes that made Charles V Holy Roman Emperor. He also handled the pope's money, including money from the sale of <b>indulgences</b> that angered Martin Luther.</p>
-  <h3>The Fuggerei</h3>
-  <p>In 1516 he built housing for poor families in Augsburg. People still live there today for less than one euro a year.</p>`},
- {t:'Loans and interest', h:`<h2>Loans and interest</h2>
-  <p>A <b>loan</b> is borrowed money that must be paid back. <b>Interest</b> is the extra money the borrower pays. It is how banks earn money from lending.</p>
-  <p>The Catholic Church called charging interest <b>usury</b>, a sin. Bankers found ways around the rule, and Jakob Fugger even paid for a public debate in 1515 to argue that 5% interest was fair.</p>
-  <p>Loans helped merchants like Paul grow their businesses and helped kings pay for wars. But borrowers had to repay even when things went wrong.</p>`},
+  <p><b>Jakob Fugger</b> (1459–1525) was born in <b>Augsburg</b>, Germany, into a family of commoners, much like Paul's. His grandfather had come to Augsburg as a weaver, and the family made its money trading cloth.</p>
+  <h3>From priest to banker</h3>
+  <p>Jakob was the tenth of eleven children, and his family planned for him to become a priest. But when two of his older brothers died, he left the Church to join the family business. As a young man he trained in <b>Venice</b>, where he learned Italian methods of trade, banking and bookkeeping.</p>
+  <h3>Silver and copper</h3>
+  <p>Jakob lent huge sums to rulers who needed money for wars and courts. In return, they gave him control of the silver and copper from their mines in Austria and Hungary. The Fuggers soon controlled most of Europe's copper.</p>
+  <h3>Banker to emperors and popes</h3>
+  <p>In <b>1519</b>, Fugger money paid most of the bribes that got Charles V elected Holy Roman Emperor. Jakob later reminded the emperor in a letter that he could not have won without Fugger money. Jakob also handled the pope's money, including money from the sale of <b>indulgences</b> that angered Martin Luther.</p>
+  <h3>From commoner to noble</h3>
+  <p>The emperor made Jakob a <b>count</b>, a member of the nobility. In 1516 he built the <b>Fuggerei</b>, housing for poor families in Augsburg. People still live there today for less than one euro a year. When he died in 1525, he was the richest man in Europe.</p>`},
+ {t:'Loans and interest', h:`<h2>How a loan works</h2>
+  <p>A <b>loan</b> is borrowed money that must be paid back. <b>Interest</b> is the extra money the borrower pays for using it.</p>
+  <div class="flow">
+   <div class="fb f1"><b>Borrow</b>Paul borrows 1,500 ducats from the Fugger bank.</div>
+   <div class="fa r a1"></div>
+   <div class="fb f2"><b>Invest</b>He spends it on more mules and more goods.</div>
+   <div class="fa r a2"></div>
+   <div class="fb f3"><b>Profit</b>He sells the goods in Paris for more than he paid.</div>
+   <div class="fa d a3"></div>
+   <div class="fb f4"><b>Interest grows</b>Every round, the bank adds interest to what Paul still owes.</div>
+   <div class="fa l a4"></div>
+   <div class="fb f5"><b>Repay</b>Paul pays back the loan plus the interest.</div>
+   <div class="fa l a5"></div>
+   <div class="fb f6 end"><b>Both gain</b>Paul keeps his extra profit. The bank keeps the interest and lends again.</div>
+  </div>
+  <div class="note"><b>The risks:</b> If Paul's trade fails, he still owes the money and could lose everything. If borrowers can't pay, the bank loses money, as the Medici learned.</div>
+  <div class="note"><b>A sin?</b> The Catholic Church called charging interest <b>usury</b> and said it was a sin. Bankers found ways around the rule, and in 1515 Jakob Fugger paid for a public debate to argue that 5% interest was fair.</div>`},
  {t:'Questions', h:`<h2>Questions</h2><p>Answer on your own paper in complete sentences.</p>
   <ol class="q">
    <li>Why did Paul need a loan to grow his business?</li>
-   <li>What new costs and risks came with a bigger caravan? Give two examples from the game.</li>
+   <li>Use the flowchart to explain how a loan works. Use Paul's loan from the game as your example.</li>
    <li>How much interest did Paul pay in your game? Would paying back the loan earlier have helped? Explain.</li>
-   <li>How did Jakob Fugger become so rich and powerful?</li>
+   <li>What risks did a loan create for Paul? What risks did it create for the bank?</li>
+   <li>Why did the Catholic Church oppose charging interest, and how did Jakob Fugger respond?</li>
+   <li>Jakob Fugger and Paul were both born commoners. How did Jakob Fugger use banking to become rich, powerful and even a noble?</li>
   </ol>`, end:`<button class="btn" id="toP3">Go to Part 3</button>`}
 ];
 V.fugger = () => tabsView(FUG, 'Part 2 · The banker behind the loan', 'fugger');
@@ -669,7 +697,7 @@ const PORTRAITS = {
 };
 function render(){ main.innerHTML = V[S.screen](); stats();
   const pt = PORTRAITS[S.screen];
-  const noMap = !!pt || ['lesson','final','final2','p3end'].includes(S.screen); document.querySelector('.map').hidden = noMap; $('stage').classList.toggle('withmap', !noMap); $('pband').hidden = !pt;
+  const noMap = !!pt || ['home','lesson','final','final2','p3end'].includes(S.screen); document.querySelector('.map').hidden = noMap; $('stage').classList.toggle('withmap', !noMap); $('pband').hidden = !pt;
   if(pt){ $('pimg').src=pt.src; $('pimg').alt=pt.alt; $('pcap').innerHTML=pt.cap; } }
 
 main.addEventListener('click', e => {
