@@ -1,389 +1,1110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create a State: The Rise of Bureaucracy</title>
-    <style>
-        body {
-            font-family: 'Georgia', serif;
-            background-color: #0b1325;
-            color: #d0e1fd;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        #game-container {
-            max-width: 900px;
-            width: 100%;
-            background-color: #121e36;
-            border: 4px solid #3b5998;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
-        }
-        h1, h2 {
-            text-align: center;
-            color: #8cb4f5;
-            margin-top: 0;
-            margin-bottom: 5px;
-        }
-        .status-panel {
-            display: flex;
-            justify-content: space-between;
-            background-color: #0b1325;
-            padding: 12px 18px;
-            border-radius: 5px;
-            margin-bottom: 15px;
-            border: 1px solid #23395d;
-            font-size: 1em;
-        }
-        .map-wrapper {
-            position: relative;
-            width: 100%;
-            height: 280px;
-            margin-bottom: 15px;
-            border: 3px solid #3b5998;
-            border-radius: 6px;
-            background: radial-gradient(circle, #1c2d42 0%, #0b1325 100%);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            gap: 10px;
-            padding: 15px;
-            box-sizing: border-box;
-        }
-        .map-region {
-            border: 2px dashed #23395d;
-            border-radius: 6px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: rgba(18, 30, 54, 0.7);
-            transition: all 0.3s ease;
-        }
-        .map-region.active {
-            border-color: #8cb4f5;
-            box-shadow: 0 0 10px rgba(140, 180, 245, 0.4);
-            background-color: rgba(35, 57, 93, 0.5);
-        }
-        .map-region.bureaucrat {
-            border-color: #4a7bb0;
-            background-color: rgba(21, 43, 76, 0.8);
-        }
-        .region-name {
-            font-weight: bold;
-            font-size: 1.1em;
-            color: #8cb4f5;
-        }
-        .region-type {
-            font-size: 0.85em;
-            color: #a4c2f4;
-            margin-top: 4px;
-        }
-        .fief-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .fief-card {
-            background-color: #182846;
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #23395d;
-            text-align: center;
-            font-size: 0.95em;
-        }
-        .fief-card.bureaucrat {
-            border-color: #4a7bb0;
-            background-color: #101f38;
-            color: #9cbdf0;
-        }
-        .scenario-box {
-            background-color: #0d172a;
-            border-left: 4px solid #8cb4f5;
-            padding: 15px;
-            margin-bottom: 15px;
-            line-height: 1.6;
-            font-size: 1.05em;
-        }
-        .options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        button {
-            background-color: #1f3354;
-            color: #d0e1fd;
-            border: 1px solid #3b5998;
-            padding: 12px 15px;
-            font-size: 15px;
-            font-family: 'Georgia', serif;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: background 0.2s;
-            text-align: left;
-        }
-        button:hover:not(:disabled) {
-            background-color: #3b5998;
-            color: #fff;
-        }
-        button:disabled {
-            background-color: #0b1325;
-            color: #415273;
-            border-color: #182846;
-            cursor: not-allowed;
-        }
-        .feedback-box {
-            margin-top: 15px;
-            padding: 15px;
-            background-color: #0b1325;
-            border: 1px solid #3b5998;
-            color: #8cb4f5;
-            display: none;
-            line-height: 1.4;
-        }
-        .next-btn {
-            margin-top: 15px;
-            background-color: #3b5998;
-            color: #fff;
-            text-align: center;
-            font-weight: bold;
-            display: block;
-            width: 100%;
-        }
-        .next-btn:hover {
-            background-color: #4f73be;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>State Power Rankings</title>
+<style>
+:root{
+  --bg:#06122b; --frame:#0a1a3f; --panel:#0f2554; --panel-2:#153066; --line:rgba(196,212,235,.3);
+  --trim:#c4d4eb; --gold:#c4d4eb; --text:#eef4fc; --muted:#9fb3d1; --seg-off:#1c376f; --cut:rgba(4,12,30,.5);
+  --arch-fill:rgba(196,212,235,.05);
+  --shadow:0 24px 60px rgba(0,6,20,.6);
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif;
+  --band:linear-gradient(var(--trim),var(--trim)) 0 1px/100% 2px no-repeat, linear-gradient(var(--trim),var(--trim)) 0 6px/100% 1px no-repeat;
+  --pat:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><path d='M14 1L27 14L14 27L1 14Z' fill='none' stroke='%23c4d4eb' stroke-opacity='.09'/><circle cx='14' cy='14' r='1.3' fill='%23c4d4eb' fill-opacity='.2'/></svg>");
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* ---------- Cultural skins ---------- */
+.skin-spain, body[data-skin="spain"]{
+  --panel:#0e1f4d; --panel-2:#16295e; --line:rgba(201,214,232,.4); --trim:#c9d6e8; --seg-off:#1d3266; --arch-fill:rgba(201,214,232,.06);
+  --band:repeating-linear-gradient(90deg,#c9d6e8 0 7px,#2f5fc4 7px 14px);
+  --pat:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><g fill='none' stroke='%23c9d6e8' stroke-opacity='.11'><circle cx='22' cy='14' r='8'/><circle cx='30' cy='22' r='8'/><circle cx='22' cy='30' r='8'/><circle cx='14' cy='22' r='8'/></g></svg>");
+}
+.skin-ottoman, body[data-skin="ottoman"]{
+  --panel:#0a2a55; --panel-2:#0f3569; --line:rgba(143,208,255,.42); --trim:#8fd0ff; --seg-off:#17406f; --arch-fill:rgba(143,208,255,.07);
+  --band:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='8'><rect width='20' height='8' fill='%231a4fa8'/><path d='M10 0L14 4L10 8L6 4Z' fill='%238fd0ff'/><circle cx='0' cy='4' r='1.6' fill='%23ffffff'/><circle cx='20' cy='4' r='1.6' fill='%23ffffff'/></svg>") 0 0/20px 8px repeat-x;
+  --pat:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><g fill='none' stroke='%238fd0ff' stroke-opacity='.12'><rect x='12' y='12' width='16' height='16'/><rect x='12' y='12' width='16' height='16' transform='rotate(45 20 20)'/></g><circle cx='0' cy='0' r='2' fill='%231a4fa8' fill-opacity='.45'/><circle cx='40' cy='40' r='2' fill='%231a4fa8' fill-opacity='.45'/></svg>");
+}
+.skin-mughal, body[data-skin="mughal"]{
+  --panel:#132a5e; --panel-2:#1a3570; --line:rgba(230,238,248,.36); --trim:#e6eef8; --seg-off:#22407a; --arch-fill:rgba(230,238,248,.06);
+  --band:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><rect width='16' height='8' fill='%23e6eef8'/><circle cx='8' cy='4' r='2.4' fill='%232f5fc4'/><circle cx='8' cy='4' r='1' fill='%23ffffff'/><path d='M0 4h3M13 4h3' stroke='%237fa8e0' stroke-width='1.6'/></svg>") 0 0/16px 8px repeat-x;
+  --pat:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><g fill='none' stroke='%23e6eef8' stroke-opacity='.08'><circle cx='0' cy='0' r='15'/><circle cx='30' cy='0' r='15'/><circle cx='0' cy='30' r='15'/><circle cx='30' cy='30' r='15'/><circle cx='15' cy='15' r='15'/></g></svg>");
+}
+
+.skin-japan, body[data-skin="japan"]{
+  --panel:#0b1736; --panel-2:#121f45; --line:rgba(174,191,216,.42); --trim:#aebfd8; --seg-off:#1b2a55; --arch-fill:rgba(174,191,216,.06);
+  --band:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><rect width='16' height='8' fill='%230b1736'/><rect width='4' height='4' fill='%23aebfd8'/><rect x='4' y='4' width='4' height='4' fill='%23aebfd8'/><rect x='8' width='4' height='4' fill='%233a6fd8'/><rect x='12' y='4' width='4' height='4' fill='%233a6fd8'/></svg>") 0 0/16px 8px repeat-x;
+  --pat:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20'><g fill='none' stroke='%23aebfd8' stroke-opacity='.11'><circle cx='20' cy='20' r='18'/><circle cx='20' cy='20' r='12'/><circle cx='20' cy='20' r='6'/><circle cx='0' cy='10' r='18'/><circle cx='0' cy='10' r='12'/><circle cx='40' cy='10' r='18'/><circle cx='40' cy='10' r='12'/></g></svg>");
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--serif);font-size:16px;line-height:1.5}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--trim);outline-offset:2px}
+
+.shell{
+  max-width:1280px;margin:28px auto;background:var(--frame);border:1px solid var(--line);
+  outline:1px solid var(--line);outline-offset:5px;
+  box-shadow:var(--shadow);display:grid;grid-template-columns:64px 1fr;min-height:calc(100vh - 56px);overflow:hidden;
+}
+.rail{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0;background:var(--frame)}
+.rail button{width:40px;height:40px;border-radius:50%;border:1px solid transparent;background:none;cursor:pointer;display:grid;place-items:center;color:var(--muted);position:relative}
+.rail button:hover{color:var(--text);border-color:var(--line)}
+.rail button[aria-current="true"]{color:var(--trim);border-color:var(--trim)}
+.rail .dot{width:14px;height:14px;transform:rotate(45deg);background:var(--c)}
+.rail .done::after{content:"";position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:2px solid var(--frame)}
+.rail .sep{width:24px;height:1px;background:var(--line);margin:4px 0}
+.rail svg{width:20px;height:20px}
+
+main{padding:30px 34px 34px;min-width:0;background-image:var(--pat)}
+
+.display{font-family:var(--serif);font-weight:700;letter-spacing:.02em;line-height:1.02;margin:0}
+.orn{position:relative;overflow:hidden}
+.orn::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--band)}
+
+/* ---------- Home ---------- */
+.home-head{max-width:700px;margin-bottom:30px}
+.home-head h1{font-size:clamp(34px,4.8vw,54px)}
+.initial{
+  float:left;font-size:1.9em;line-height:1;width:1.2em;height:1.2em;display:grid;place-items:center;margin:.04em .14em 0 0;
+  background:var(--gold);color:#0b1c43;border:3px double #0b1c43;outline:2px solid var(--gold);
+}
+.home-head p{color:var(--muted);margin:14px 0 0;font-size:18px;clear:both;max-width:62ch}
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:22px 18px 18px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px;background-image:var(--pat)}
+.card:hover{border-color:var(--trim)}
+.card .em{height:170px;display:grid;place-items:center}
+.card .em svg{height:100%;width:auto}
+.card h2{font-size:25px;color:var(--trim)}
+.card .era{color:var(--muted);font-size:14px;margin-top:-4px;font-style:italic}
+.pips{display:flex;gap:4px}
+.pips i{flex:1;height:6px;background:var(--seg-off)}
+.pips i.on{background:var(--accent)}
+.card .cta{font-size:14px;color:var(--muted)}
+.home-foot{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel);padding:10px 18px;cursor:pointer;font-weight:700;letter-spacing:.02em}
+.btn:hover{border-color:var(--trim)}
+.btn.primary{background:var(--gold);color:#0b1c43;border-color:var(--gold)}
+.muted{color:var(--muted)}
+
+/* ---------- State screen ---------- */
+.stage{display:grid;gap:22px;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1.1fr);grid-template-areas:"hero emblem intel" "stats emblem intel" "score emblem radar"}
+.hero{grid-area:hero}
+.hero h1{font-size:clamp(40px,5.4vw,66px);text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+.hero h1::after{content:"";display:block;width:180px;height:8px;margin-top:12px;background:var(--band)}
+.hero .sub{color:var(--muted);margin:12px 0 16px;font-style:italic;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--panel);border:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;min-width:0}
+.chip small{font-size:12px;color:var(--trim);font-weight:700;letter-spacing:.04em}
+.chip b{font-size:15px}
+.note{margin-top:12px;font-size:14px;color:var(--muted);border-left:3px solid var(--trim);padding-left:10px;font-style:italic}
+
+.stats{grid-area:stats;display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:40px 1fr 34px;gap:12px;align-items:center;text-align:left;background:none;border:1px solid transparent;padding:6px 8px;cursor:pointer}
+.row:hover{background:var(--panel)}
+.row[aria-pressed="true"]{background:var(--panel);border-color:var(--trim)}
+.ico{width:40px;height:40px;display:grid;place-items:center;background:var(--panel-2);color:var(--accent);border:1px solid var(--line);transform:rotate(45deg) scale(.82)}
+.ico svg{width:24px;height:24px;transform:rotate(-45deg)}
+.row .name{font-size:14px;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.02em}
+.segs{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.segs i{height:10px;background:var(--seg-off);transition:background .25s}
+.segs i.on{background:var(--accent)}
+.grade{font-weight:700;font-size:24px;text-align:center;color:var(--accent)}
+.grade.empty{color:var(--muted);font-size:15px}
+
+.emblem{grid-area:emblem;margin:0;display:grid;place-items:end center;position:relative;align-self:start;height:500px;padding-bottom:6px}
+.emblem .arch{position:absolute;inset:0;width:100%;height:100%}
+.emblem svg.char,.emblem > svg:not(.arch){position:relative;width:min(88%,250px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
+
+.intel{grid-area:intel;background:var(--panel);border:1px solid var(--line);padding:26px 22px 20px;align-self:start;background-image:var(--pat)}
+.intel-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.intel-top h2{font-size:24px;margin:0;color:var(--trim)}
+.intel .head{font-weight:700;font-size:18px;margin:0 0 10px}
+.intel ul{margin:0 0 18px;padding-left:20px}
+.intel li{margin-bottom:8px}
+.intel li::marker{color:var(--trim);content:"❖  "}
+.grader p{margin:0 0 8px;font-size:14px;color:var(--muted);font-style:italic}
+.gbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.gbtns button{font-weight:700;font-size:22px;padding:8px 0;border:1px solid var(--line);background:var(--panel-2);cursor:pointer}
+.gbtns button:hover{border-color:var(--trim)}
+.gbtns button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#111}
+.stepper{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
+.stepper button{background:none;border:none;color:var(--muted);cursor:pointer;padding:4px 0}
+.stepper button:hover{color:var(--text)}
+
+.score{grid-area:score;align-self:start;background:var(--panel);border:1px solid var(--line);padding:24px 20px 18px}
+.score small{color:var(--trim);font-size:13px;display:block;font-weight:700;letter-spacing:.04em}
+.score .big{font-size:46px;margin:6px 0 4px}
+.score .tiny{font-size:14px;color:var(--muted);font-style:italic}
+.radar{grid-area:radar;background:var(--panel);border:1px solid var(--line);padding:18px 12px 12px;display:grid;place-items:center}
+.radar svg{width:100%;max-width:300px;height:auto}
+
+/* ---------- Compare ---------- */
+.cmp-head h1{font-size:clamp(32px,4.4vw,50px)}
+.cmp-head h1::after{content:"";display:block;width:180px;height:8px;margin-top:12px;background:var(--band)}
+.cmp-head p{color:var(--muted);margin:12px 0 24px;max-width:640px;font-style:italic}
+.cmp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+.board{display:flex;flex-direction:column;gap:10px}
+.entry{display:grid;grid-template-columns:34px 56px 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:16px 14px 10px;background-image:var(--pat)}
+.entry .rank{font-weight:700;font-size:26px;color:var(--trim)}
+.entry .mini svg{width:56px;height:56px}
+.entry b{display:block;color:var(--trim)}
+.bar{height:8px;background:var(--seg-off);margin-top:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent)}
+.entry .pct{font-weight:700;font-size:24px;min-width:58px;text-align:right}
+.tablewrap{overflow-x:auto;margin-top:18px;background:var(--panel);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+td.g{font-weight:700;font-size:19px}
+thead th{font-size:14px}
+.side{display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:24px 16px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:6px;justify-content:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;transform:rotate(45deg);background:var(--c)}
+.panel h2{font-size:19px;margin:0 0 8px;color:var(--trim)}
+textarea{width:100%;min-height:140px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);padding:10px;resize:vertical}
+
+.rail button.locked{opacity:.4}
+.row.static{cursor:default}
+.row.static:hover{background:none}
+.unrest .ico{color:#ffffff}
+.unrest .segs i.on{background:#ffffff}
+.unrest .grade{color:#ffffff}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;color:#0b1c43;background:var(--gold);padding:2px 10px}
+.scen-title{font-size:26px;margin:4px 0 10px;color:var(--trim)}
+.scen-text{margin:0 0 14px}
+.grader-q{margin:0 0 8px;font-size:14px;color:var(--muted);font-style:italic}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices button,.chosen{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;line-height:1.4}
+.choices button:hover{border-color:var(--trim)}
+.choices b,.chosen b{font-size:20px;color:var(--gold);line-height:1}
+.chosen{cursor:default;border-color:var(--gold);margin-bottom:12px}
+.deltas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.deltas span{padding:3px 10px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--panel-2)}
+.deltas .up{color:#7cc4ff;border-color:#4f8fe0}
+.deltas .down{color:#8a9ab5;border-style:dashed}
+.parallel{margin-top:14px;padding:20px 14px 12px;border:1px solid var(--line);background:var(--panel);background-image:var(--pat)}
+.parallel small{color:var(--trim);font-weight:700;letter-spacing:.04em;font-size:13px}
+.parallel p{margin:6px 0 0;font-size:15px}
+.setup-box{max-width:560px}
+.rulecall{margin:0 0 24px;max-width:640px}
+.field{display:block;font-weight:700;color:var(--trim)}
+.field input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font:inherit;font-size:18px}
+.field-label{font-weight:700;color:var(--trim);margin:16px 0 8px}
+.gbtns.titles button{font-size:15px;padding:10px 0}
+.log{margin:0;padding-left:22px}
+.log li{margin-bottom:10px}
+.log b{display:block;color:var(--trim)}
+.log span{color:var(--muted);font-size:15px}
+.entry.mine{border-color:var(--gold)}
+.entry.mine b{color:var(--gold)}
+
+@media (max-width:1080px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hero emblem" "stats intel" "score radar"}
+  .emblem{height:400px}
+  .roster{grid-template-columns:repeat(2,1fr)}
+  .cmp{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .shell{margin:0;grid-template-columns:1fr;min-height:100%;outline:none;border:none}
+  .rail{flex-direction:row;justify-content:center;border-right:none;border-bottom:1px solid var(--line);padding:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+  .rail .sep{width:1px;height:24px;margin:0 4px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--frame)}
+  main{padding:20px 16px 28px}
+  .stage{grid-template-columns:1fr;grid-template-areas:"hero" "emblem" "stats" "intel" "score" "radar"}
+  .emblem{height:320px}
+  .emblem svg.char{width:180px}
+  .roster{grid-template-columns:1fr 1fr;gap:10px}
+  .card .em{height:120px}
+  .entry{grid-template-columns:28px 44px 1fr auto;gap:10px}
+  .entry .mini svg{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-
-<div id="game-container">
-    <h1>Create a State</h1>
-    <h2>Kingdom of Aethelgard</h2>
-
-    <div class="status-panel">
-        <div><strong>Round:</strong> <span id="round-num">1</span></div>
-        <div><strong>Resources Left:</strong> 
-            🗡️ Armies: <span id="army-count">4</span> | 
-            📜 Bureaucrats: <span id="bureaucrat-count">∞</span> | 
-            💰 Bribes: <span id="gold-count">3</span> | 
-            👑 Marriages: <span id="marriage-count">2</span>
-        </div>
-    </div>
-
-    <!-- Dynamic Map Display -->
-    <div class="map-wrapper">
-        <div class="map-region" id="map-Silverhold">
-            <span class="region-name">⛰️ Silverhold</span>
-            <span class="region-type" id="map-status-Silverhold">Feudal Domain</span>
-        </div>
-        <div class="map-region" id="map-Verdantia">
-            <span class="region-name">🌾 Verdantia</span>
-            <span class="region-type" id="map-status-Verdantia">Feudal Domain</span>
-        </div>
-        <div class="map-region" id="map-Ironvale">
-            <span class="region-name">⚒️ Ironvale</span>
-            <span class="region-type" id="map-status-Ironvale">Feudal Domain</span>
-        </div>
-        <div class="map-region" id="map-Misthaven">
-            <span class="region-name">🌲 Misthaven</span>
-            <span class="region-type" id="map-status-Misthaven">Feudal Domain</span>
-        </div>
-    </div>
-
-    <!-- Status Cards -->
-    <div class="fief-grid">
-        <div class="fief-card" id="fief-Silverhold"><strong>Silverhold</strong><br><span class="status">⚔️ Feudal Lord</span></div>
-        <div class="fief-card" id="fief-Verdantia"><strong>Verdantia</strong><br><span class="status">⚔️ Feudal Lord</span></div>
-        <div class="fief-card" id="fief-Ironvale"><strong>Ironvale</strong><br><span class="status">⚔️ Feudal Lord</span></div>
-        <div class="fief-card" id="fief-Misthaven"><strong>Misthaven</strong><br><span class="status">⚔️ Feudal Lord</span></div>
-    </div>
-
-    <div class="scenario-box" id="scenario-text">
-        Loading crisis...
-    </div>
-
-    <div class="options-container" id="options-box"></div>
-
-    <div class="feedback-box" id="feedback-box">
-        <div id="feedback-text"></div>
-        <button class="next-btn" id="next-round-btn" onclick="advanceRound()">Proceed to Next Round ➔</button>
-    </div>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Screens"></nav>
+  <main id="main"></main>
 </div>
 
 <script>
-const state = {
-    round: 1,
-    resources: { army: 4, bureaucrat: Infinity, gold: 3, marriage: 2 },
-    fiefs: {
-        Silverhold: "Noble",
-        Verdantia: "Noble",
-        Ironvale: "Noble",
-        Misthaven: "Noble"
-    }
+const KEY = 'statePowerRankings.v1';
+const GRADES = ['A','B','C','D','F'];
+const PTS = {A:5,B:4,C:3,D:2,F:1};
+
+const ICONS = {
+  central:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18h18M4 18 3 8l5 4 4-7 4 7 5-4-1 10"/></svg>',
+  law:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v17M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></svg>',
+  taxes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/></svg>',
+  military:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="8" cy="16" r="3.5"/><path d="M10.5 13.5 20 7l-1.6-2.6L7 10.6M3 21h12"/></svg>',
+  bureaucracy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3h10a2 2 0 0 1 2 2v2h-4M8 3a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2M9 8h4M9 12h4"/></svg>',
+  religion:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3c3 4 5 6.2 5 9.2a5 5 0 0 1-10 0C7 9.2 9 7 12 3z"/><path d="M12 14v7M8 21h8"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+  unrest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>'
 };
 
-const crisesTemplates = {
-    Silverhold: [
-        "The Duke of Silverhold has blockaded the high mountain passes, cutting off royal trade caravans. His herald arrives with a demand: the crown must grant his fief tax-exempt status or reimburse his house for 'protecting the northern realm.'",
-        "Silverhold's silver mines have struck rich new veins, but the Duke refuses to send the crown its customary share. He demands a royal alliance that will permanently secure his family's prestige.",
-        "The Duke of Silverhold revolts over royal tax levies once more! His garrisons are dug into stone mountain fortresses."
-    ],
-    Verdantia: [
-        "Following a booming harvest, the Earl of Verdantia hoards grain in granaries while royal stores run low. He sends word that he will release the grain only in exchange for a direct treasury grant.",
-        "The Earl of Verdantia refuses to supply his mandatory quota of foot soldiers to the royal army. He demands a blood union with the royal house.",
-        "Verdantia rebels over agricultural taxes once more! Private noble militias control the fields."
-    ],
-    Ironvale: [
-        "The Baron of Ironvale shelters outlawed traitors within his iron-clad fortresses and openly mocks royal decrees.",
-        "Ironvale's smiths produce the finest weapons in the realm, but the Baron refuses to arm the king's forces without an exorbitant payment.",
-        "Ironvale nobles take up arms against royal decrees yet again! The fortress walls are strong and rebellious."
-    ],
-    Misthaven: [
-        "The Lord of Misthaven refuses to deploy his famed marsh archers to the royal host, demanding a prestigious royal marriage for his heir.",
-        "Border lords in Misthaven operate as an autonomous syndicate, intercepting merchant barges on the riverways.",
-        "Misthaven rises in defiance one last time! The swamps make military campaigns treacherous."
-    ]
-};
+const STATS = [
+  {key:'central', name:'Central authority', short:'Authority'},
+  {key:'law', name:'Legal system', short:'Law'},
+  {key:'taxes', name:'Tax collection', short:'Taxes'},
+  {key:'military', name:'Military and gunpowder', short:'Military'},
+  {key:'bureaucracy', name:'Bureaucracy', short:'Bureaucracy'}
+];
 
-let currentTarget = null;
-
-function shuffleArray(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
+const STATES = [
+  {
+    id:'spain', name:'Spain', full:'Spain under Ferdinand and Isabella', accent:'#5aa9ff',
+    chips:[['Rulers','Ferdinand & Isabella'],['Era','1479–1504'],['Capital','None — the court traveled']],
+    stats:{
+      central:{head:'Two crowns joined by marriage, but not one kingdom.',facts:[
+        'Isabella of Castile and Ferdinand of Aragon married in 1469 and ruled together from 1479.',
+        'Castile and Aragon kept separate parliaments (Cortes), laws, and money.',
+        'The monarchs took control of the powerful knightly orders and tore down some nobles’ castles.',
+        'Spain had no fixed capital. The royal court moved from city to city.']},
+      law:{head:'Royal justice grew stronger in Castile, but each kingdom kept its own laws.',facts:[
+        'The Santa Hermandad (1476), a royal police force, hunted down criminals across Castile.',
+        'Castile’s laws were collected into one book, the Ordenanzas Reales, in 1484.',
+        'Aragon, Catalonia, and Valencia kept their own traditional laws, called fueros, which limited the king’s power.']},
+      taxes:{head:'Castile paid most of the bills. Aragon pushed back.',facts:[
+        'The alcabala, a sales tax of about 10%, was the crown’s biggest source of money in Castile.',
+        'In Aragon, the Cortes had to approve new taxes and often refused.',
+        'The crown borrowed heavily from bankers to pay for its wars.',
+        'Large shipments of silver from the Americas did not arrive until decades later.']},
+      military:{head:'A rising military power that learned to win with gunpowder.',facts:[
+        'In the ten-year war for Granada (1482–1492), royal cannons battered down Muslim fortresses.',
+        'In Italy, Gonzalo Fernández de Córdoba, “the Great Captain,” combined pikemen with soldiers carrying arquebuses (early guns).',
+        'At Cerignola (1503), Spanish gunfire defeated a French army — one of the first battles won mainly by handguns.',
+        'Many troops were still raised by nobles and towns rather than a permanent royal army.']},
+      bureaucracy:{head:'Trained lawyers begin to replace nobles in government.',facts:[
+        'In 1480 the Royal Council of Castile was filled with letrados, officials trained in law at universities, instead of great nobles.',
+        'Royal officials called corregidores were sent to supervise town governments.',
+        'The bureaucracy was still small, and Aragon kept its own separate officials.']}
     }
-    return array;
-}
-
-function checkAllControlled() {
-    return Object.values(state.fiefs).every(status => status === "Bureaucrat");
-}
-
-function selectNextTarget() {
-    const uncollectedFiefs = Object.keys(state.fiefs).filter(fief => state.fiefs[fief] === "Noble");
-    if (uncollectedFiefs.length === 0) return null;
-    
-    const shuffled = shuffleArray([...uncollectedFiefs]);
-    return shuffled[0];
-}
-
-function updateUI() {
-    document.getElementById("round-num").innerText = state.round;
-    document.getElementById("army-count").innerText = state.resources.army;
-    document.getElementById("bureaucrat-count").innerText = "∞";
-    document.getElementById("gold-count").innerText = state.resources.gold;
-    document.getElementById("marriage-count").innerText = state.resources.marriage;
-    document.getElementById("feedback-box").style.display = "none";
-
-    if (checkAllControlled()) {
-        endGame();
-        return;
+  },
+  {
+    id:'ottoman', name:'Ottomans', full:'The Ottoman Empire under Mehmed II', accent:'#a8dcff',
+    chips:[['Ruler','Sultan Mehmed II'],['Era','1451–1481'],['Capital','Istanbul (from 1453)']],
+    stats:{
+      central:{head:'One sultan, with no rivals allowed.',facts:[
+        'After conquering Constantinople in 1453, Mehmed II made it his capital and built Topkapı Palace as the center of government.',
+        'He executed his powerful grand vizier, Çandarlı Halil, and replaced old Turkish noble families with officials who were the sultan’s personal servants.',
+        'Mehmed’s law code allowed a new sultan to execute his brothers to prevent civil wars over the throne.']},
+      law:{head:'The sultan’s law and Islamic law worked side by side.',facts:[
+        'Mehmed II issued kanunnames, law codes covering taxes, crime, and how the government was run.',
+        'Qadis (judges) trained in Islamic law (sharia) ran courts throughout the empire.',
+        'Christian and Jewish communities handled many of their own religious and family matters.']},
+      taxes:{head:'Every village was counted and taxed.',facts:[
+        'Officials made detailed tax surveys, called tahrir registers, listing villages, households, and crops.',
+        'Under the timar system, cavalry soldiers collected taxes from an assigned piece of land in exchange for military service.',
+        'Non-Muslims paid the jizya, a special head tax.',
+        'Mehmed also raised money by lowering the silver content of coins.']},
+      military:{head:'A gunpowder empire built on a permanent army.',facts:[
+        'At the 1453 siege of Constantinople, giant cannons, including one built by the engineer Orban, broke the city’s thousand-year-old walls.',
+        'Historians estimate the attacking army at 50,000–80,000 soldiers.',
+        'The Janissaries were a permanent, paid infantry force loyal only to the sultan, and they were adopting firearms during the 1400s.']},
+      bureaucracy:{head:'Officials trained from childhood to serve the sultan.',facts:[
+        'Through the devshirme, Christian boys from the Balkans were taken, converted to Islam, and the most talented were trained in the palace school to become officials.',
+        'The Imperial Council (Divan), led by the grand vizier, met regularly to run the empire.',
+        'Treasurers and scribes kept detailed written records of land, taxes, and soldiers.']}
     }
-
-    currentTarget = selectNextTarget();
-
-    for (let fief in state.fiefs) {
-        const cardEl = document.getElementById(`fief-${fief}`);
-        const mapEl = document.getElementById(`map-${fief}`);
-        const mapStatusEl = document.getElementById(`map-status-${fief}`);
-
-        mapEl.classList.remove("active");
-
-        if (state.fiefs[fief] === "Bureaucrat") {
-            cardEl.classList.add("bureaucrat");
-            cardEl.querySelector(".status").innerText = "📜 Bureaucrat";
-            mapEl.classList.add("bureaucrat");
-            mapStatusEl.innerText = "📜 Royal Bureaucracy";
-        } else if (fief === currentTarget) {
-            mapEl.classList.add("active");
-            mapStatusEl.innerText = "⚠️ In Rebellion!";
-        } else {
-            mapStatusEl.innerText = "⚔️ Feudal Lord";
-        }
+  },
+  {
+    id:'mughal', name:'Mughals', full:'The Mughal Empire under Akbar', accent:'#3f74f0',
+    chips:[['Ruler','Emperor Akbar'],['Era','1556–1605'],['Capital','Agra, Fatehpur Sikri, Lahore']],
+    note:'The Mughal Empire was founded in 1526, so this snapshot comes from Akbar’s reign, about a century after most of the other states.',
+    stats:{
+      central:{head:'Akbar built a system where every noble depended on him.',facts:[
+        'Babur founded the Mughal Empire in 1526. His grandson Akbar turned it into a centralized state.',
+        'Nobles held ranks (mansabs) given by the emperor and could be promoted, moved, or removed at any time.',
+        'Each province (subah) had a governor and a separate finance officer who both reported to the emperor, so neither could grow too powerful.']},
+      law:{head:'Many legal traditions under one emperor.',facts:[
+        'The emperor’s written orders (farmans) were law across the empire.',
+        'Qazis (judges) applied Islamic law for Muslims, while Hindu communities often settled disputes through their own customs and village councils.',
+        'Akbar personally heard complaints from subjects at public audiences.']},
+      taxes:{head:'Farmland was measured and taxed in cash.',facts:[
+        'Akbar’s finance minister, Raja Todar Mal, measured farmland and averaged ten years of crop yields to set each area’s tax (1580).',
+        'Farmers usually paid about one-third of the value of their crops, in cash.',
+        'Akbar ended the jizya tax on non-Muslims in 1564.',
+        'Land taxes made the Mughal government one of the richest in the world.']},
+      military:{head:'Cavalry armies backed by cannons and guns.',facts:[
+        'Babur won the Battle of Panipat (1526) using cannons and matchlock guns against a much larger army with war elephants.',
+        'Each mansabdar had to supply a set number of cavalry troops based on his rank.',
+        'Akbar used heavy artillery to capture fortresses such as Chittor (1568).',
+        'Most troops were cavalry supplied by nobles rather than a permanent royal infantry.']},
+      bureaucracy:{head:'Ranked officials who served at the emperor’s pleasure.',facts:[
+        'Mansabdars were paid with salaries or temporary land-revenue grants (jagirs) that could not be passed down to their children.',
+        'Separate ministers handled finance (diwan), the army (mir bakhshi), and religious grants (sadr).',
+        'Akbar’s official Abul Fazl recorded detailed information about the empire’s land, people, and taxes in the Ain-i-Akbari.']}
     }
+  },
+  {
+    id:'japan', name:'Japan', full:'Japan under its three unifiers: Oda Nobunaga, Toyotomi Hideyoshi, and Tokugawa Ieyasu', accent:'#dfe7f2',
+    chips:[['Rulers','Nobunaga, Hideyoshi & Ieyasu'],['Era','1560–1616'],['Capital','Kyoto, Osaka, then Edo']],
+    note:'In the 1400s, Japan’s central government collapsed into a long civil war that began in 1467. This snapshot follows the three warlords who reunited Japan more than a century later.',
+    stats:{
+      central:{head:'Three warlords turn a divided country into one realm.',facts:[
+        'In the 1400s, real power belonged to regional warlords called daimyo. The emperor and the shogun (military ruler) had little control.',
+        'Oda Nobunaga took Kyoto in 1568 and conquered about a third of Japan before one of his generals betrayed and killed him in 1582.',
+        'Toyotomi Hideyoshi finished uniting Japan by 1590 and forced every daimyo to swear loyalty to him.',
+        'Tokugawa Ieyasu won the Battle of Sekigahara (1600), became shogun in 1603, and founded a family that ruled Japan until 1868.']},
+      law:{head:'Rules for warriors and farmers, but daimyo still ran their own lands.',facts:[
+        'Nobunaga’s “free markets, free guilds” orders ended guild monopolies in towns he controlled.',
+        'Hideyoshi’s 1591 edict froze social classes: warriors could not become farmers or merchants, and farmers could not leave their land.',
+        'The Tokugawa issued the Laws for the Military Houses (1615), rules every daimyo had to follow, such as getting permission to repair castles or arrange marriages.',
+        'Each daimyo still governed his own domain with its own local laws.']},
+      taxes:{head:'Japan’s farmland is measured for the first time.',facts:[
+        'Nobunaga removed many road tolls and forced the wealthy port city of Sakai to pay him.',
+        'Hideyoshi’s nationwide land survey, begun in 1582, measured farmland and recorded who farmed each field and how much rice it produced.',
+        'Land was valued in koku of rice, and each daimyo’s rank and military duties depended on the value of his domain.',
+        'The Tokugawa shogun directly controlled major cities and mines, but each daimyo collected taxes in his own domain.']},
+      military:{head:'From guns to disarming the countryside.',facts:[
+        'Portuguese traders brought guns to Japan in 1543. At Nagashino (1575), Nobunaga’s gunners helped defeat the famous Takeda cavalry.',
+        'Hideyoshi’s “sword hunt” (1588) took weapons away from farmers, so only samurai could be armed.',
+        'Hideyoshi invaded Korea in 1592 and 1597 with huge armies but failed to conquer it.',
+        'In 1615 the Tokugawa limited each daimyo to one castle per domain, keeping possible rivals weak.']},
+      bureaucracy:{head:'From personal loyalty to a lasting government.',facts:[
+        'Nobunaga and Hideyoshi ruled mostly through loyal generals, so their power depended on personal loyalty.',
+        'Hideyoshi named five commissioners to run his government, but they split into rival sides after his death in 1598.',
+        'The Tokugawa built a lasting military government, the bakufu, staffed by their own loyal vassals who supervised the daimyo.']}
+    }
+  }
+];
 
-    const templates = crisesTemplates[currentTarget];
-    const scenario = templates[Math.floor(Math.random() * templates.length)];
-    document.getElementById("scenario-text").innerText = `Round ${state.round}: ${scenario}`;
 
-    renderOptions();
+/* ---------- Emblems (original artwork) ---------- */
+function emblem(id){
+  const s = STATES.find(x=>x.id===id); const a = s.accent;
+  if(id==='spain'){
+    const gold='#d6e2f0';
+    const castle = (x,y)=>`<g fill="${gold}"><rect x="${x-14}" y="${y-2}" width="28" height="22"/><rect x="${x-18}" y="${y-10}" width="8" height="30"/><rect x="${x+10}" y="${y-10}" width="8" height="30"/><rect x="${x-6}" y="${y-16}" width="12" height="16"/><rect x="${x-18}" y="${y-14}" width="3" height="5"/><rect x="${x-13}" y="${y-14}" width="3" height="5"/><rect x="${x+10}" y="${y-14}" width="3" height="5"/><rect x="${x+15}" y="${y-14}" width="3" height="5"/></g><rect x="${x-4}" y="${y+8}" width="8" height="12" rx="4" fill="${a}"/>`;
+    const bars = (x,y)=>`<rect x="${x}" y="${y}" width="70" height="75" fill="${gold}"/>`+[10,26,42,58].map(o=>`<rect x="${x+o-3}" y="${y}" width="7" height="75" fill="${a}"/>`).join('');
+    return `<svg viewBox="0 0 200 230" role="img" aria-label="Coat of arms emblem for Spain"><defs><clipPath id="cp-sp"><path d="M30 20h140v95c0 55-40 85-70 100-30-15-70-45-70-100z"/></clipPath></defs>
+      <g clip-path="url(#cp-sp)"><rect x="30" y="20" width="140" height="200" fill="${a}"/>${bars(100,20)}${bars(30,95)}<rect x="30" y="170" width="140" height="60" fill="#eef4fc"/>
+      <rect x="30" y="20" width="70" height="75" fill="${a}"/>${castle(65,58)}<rect x="100" y="95" width="70" height="75" fill="${a}"/>${castle(135,133)}
+      <circle cx="100" cy="194" r="12" fill="${a}"/><path d="M93 183l3-7 4 5 4-5 3 7z" fill="#7fb8ff"/></g>
+      <path d="M30 20h140v95c0 55-40 85-70 100-30-15-70-45-70-100z" fill="none" stroke="${gold}" stroke-width="5"/>
+      <path d="M70 12l8-10 8 8 14-10 14 10 8-8 8 10z" fill="${gold}"/></svg>`;
+  }
+  if(id==='ottoman'){
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Mosque and crescent emblem for the Ottoman Empire"><defs><mask id="mk-ot"><rect width="200" height="200" fill="#fff"/><circle cx="108" cy="36" r="13" fill="#000"/></mask></defs>
+      <circle cx="100" cy="40" r="16" fill="${a}" mask="url(#mk-ot)"/>
+      <g fill="${a}">
+        <rect x="24" y="78" width="9" height="102"/><path d="M24 78l4.5-26 4.5 26z"/><rect x="21" y="110" width="15" height="4"/>
+        <rect x="167" y="78" width="9" height="102"/><path d="M167 78l4.5-26 4.5 26z"/><rect x="164" y="110" width="15" height="4"/>
+        <path d="M58 132a42 42 0 0 1 84 0z"/><rect x="98.5" y="74" width="3" height="18"/>
+        <path d="M44 150a22 22 0 0 1 44 0zM112 150a22 22 0 0 1 44 0z" opacity=".85"/>
+        <rect x="42" y="132" width="116" height="48" rx="2"/>
+      </g>
+      <g fill="var(--cut)"><path d="M88 180v-22a12 12 0 0 1 24 0v22z"/><path d="M56 170v-12a6 6 0 0 1 12 0v12zM132 170v-12a6 6 0 0 1 12 0v12z"/></g>
+      <rect x="14" y="180" width="172" height="6" rx="3" fill="${a}"/></svg>`;
+  }
+  if(id==='ming'){
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Seal emblem for Ming China with the character Ming">
+      <circle cx="100" cy="100" r="86" fill="#b8322a"/><circle cx="100" cy="100" r="86" fill="none" stroke="${a}" stroke-width="6"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="${a}" stroke-width="2" stroke-dasharray="3 6"/>
+      <text x="100" y="134" text-anchor="middle" font-size="104" fill="${a}" font-family="'Songti SC','STSong','SimSun','Noto Serif CJK SC','Noto Serif SC',serif" font-weight="700">明</text></svg>`;
+  }
+  if(id==='japan'){
+    let lobes='';
+    for(let i=0;i<5;i++){ const t=(i*72-90)*Math.PI/180; lobes+=`<circle cx="${(100+30*Math.cos(t)).toFixed(1)}" cy="${(100+30*Math.sin(t)).toFixed(1)}" r="30"/>`; }
+    let pet='';
+    for(let i=0;i<5;i++){ const t=(i*72-90)*Math.PI/180; pet+=`<circle cx="${(100+9*Math.cos(t)).toFixed(1)}" cy="${(100+9*Math.sin(t)).toFixed(1)}" r="7"/>`; }
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Five-lobed crest emblem for Japan"><circle cx="100" cy="100" r="92" fill="#0b1736" stroke="${a}" stroke-width="5"/>
+      <g fill="${a}">${lobes}</g><g fill="#0b1736">${lobes.replace(/r="30"/g,'r="22"')}</g>
+      <g fill="${a}">${pet}<circle cx="100" cy="100" r="6"/></g></svg>`;
+  }
+  if(id==='inca'){
+    let rays='';
+    for(let i=0;i<16;i++){ const t=(i*22.5-90)*Math.PI/180, w=7*Math.PI/180, r2=i%2?78:90;
+      const p=(r,u)=>`${(100+r*Math.cos(u)).toFixed(1)},${(100+r*Math.sin(u)).toFixed(1)}`;
+      rays+=`<polygon points="${p(52,t-w)} ${p(r2,t)} ${p(52,t+w)}"/>`; }
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Sun face emblem for the Inca Empire"><g fill="#e2b544" stroke="${a}" stroke-width="1.5">${rays}</g>
+      <circle cx="100" cy="100" r="54" fill="#e2b544" stroke="${a}" stroke-width="4"/>
+      <g fill="#7a4a12"><rect x="78" y="86" width="14" height="6" rx="2"/><rect x="108" y="86" width="14" height="6" rx="2"/><rect x="96" y="92" width="8" height="18" rx="2"/><rect x="84" y="118" width="32" height="7" rx="3"/></g></svg>`;
+  }
+  // mughal
+  let rays='';
+  for(let i=0;i<24;i++){
+    const ang=(i*15-90)*Math.PI/180, w=5*Math.PI/180, r1=52, r2=i%2?74:88;
+    const p=(r,t)=>`${(100+r*Math.cos(t)).toFixed(1)},${(100+r*Math.sin(t)).toFixed(1)}`;
+    rays+=`<polygon points="${p(r1,ang-w)} ${p(r2,ang)} ${p(r1,ang+w)}"/>`;
+  }
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Sun emblem for the Mughal Empire"><g fill="${a}">${rays}<circle cx="100" cy="100" r="50"/></g>
+    <path d="M78 132V104c0-6 2-12 7-16l15-14 15 14c5 4 7 10 7 16v28z" fill="var(--cut)"/>
+    <path d="M90 132v-22a10 10 0 0 1 20 0v22z" fill="${a}"/></svg>`;
 }
 
-function renderOptions() {
-    const box = document.getElementById("options-box");
-    box.innerHTML = "";
-    box.style.display = "flex";
-
-    const options = [
-        { id: "army", label: `🗡️ Send Military (Uses left: ${state.resources.army})` },
-        { id: "gold", label: `💰 Pay Bribe (Uses left: ${state.resources.gold})` },
-        { id: "marriage", label: `👑 Royal Marriage (Uses left: ${state.resources.marriage})` }
-    ];
-
-    // Unlocks only after Round 6 and appends to the bottom of the list
-    if (state.round >= 7) {
-        options.push({ id: "bureaucrat", label: `📜 Replace Noble with Bureaucrat (Unlimited)` });
-    }
-
-    options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.innerText = opt.label;
-        btn.disabled = state.resources[opt.id] <= 0;
-        btn.onclick = () => handleChoice(opt.id);
-        box.appendChild(btn);
-    });
+/* ---------- Ming character: a scholar-official in a black robe ---------- */
+function mingOfficial(){
+  const rim='rgba(200,215,235,.55)';
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated Ming scholar-official in a tall black hat and black robe with a crane rank badge">
+    <ellipse cx="100" cy="289" rx="72" ry="8" fill="rgba(0,0,0,.4)"/>
+    <rect x="76" y="276" width="20" height="10" rx="4" fill="#0c0c10"/><rect x="104" y="276" width="20" height="10" rx="4" fill="#0c0c10"/>
+    <rect x="76" y="284" width="20" height="2.5" fill="#e9e4da"/><rect x="104" y="284" width="20" height="2.5" fill="#e9e4da"/>
+    <path d="M70 100Q58 106 52 132L36 278Q100 290 164 278L148 132Q142 106 130 100Z" fill="#16161c" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M100 190V282M78 200L66 278M122 200L134 278" stroke="#26262f" stroke-width="2" fill="none"/>
+    <path d="M68 106Q38 118 32 160Q28 204 40 228Q60 236 80 224L86 150Z" fill="#1c1c24" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M132 106Q162 118 168 160Q172 204 160 228Q140 236 120 224L114 150Z" fill="#1c1c24" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M46 150Q42 188 50 220M154 150Q158 188 150 220" stroke="#2c2c37" stroke-width="2" fill="none"/>
+    <path d="M80 216Q100 226 120 216" stroke="#2c2c37" stroke-width="3" fill="none"/>
+    <rect x="77" y="126" width="46" height="42" rx="2" fill="#b49a6c" stroke="#e2c47e" stroke-width="2"/>
+    <path d="M82 160q6-5 12 0t12 0 12 0" stroke="#8d7550" stroke-width="1.5" fill="none"/>
+    <g fill="#f6f2ea"><ellipse cx="92" cy="140" rx="9" ry="4" transform="rotate(-18 92 140)"/><path d="M84 143l-6 4 7-1z"/><path d="M99 137q4-6 9-6" stroke="#f6f2ea" stroke-width="1.6" fill="none"/>
+      <ellipse cx="109" cy="153" rx="9" ry="4" transform="rotate(16 109 153)"/><path d="M117 156l6 4-7-1z"/><path d="M102 150q-4-6-9-6" stroke="#f6f2ea" stroke-width="1.6" fill="none"/></g>
+    <circle cx="108" cy="131" r="1.6" fill="#c0392b"/><circle cx="93" cy="144" r="1.6" fill="#c0392b"/>
+    <path d="M58 182Q100 194 142 182" stroke="#2a2118" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g fill="#d8b45a"><rect x="74" y="184" width="6" height="5" rx="1"/><rect x="89" y="187" width="6" height="5" rx="1"/><rect x="105" y="187" width="6" height="5" rx="1"/><rect x="120" y="184" width="6" height="5" rx="1"/></g>
+    <rect x="93" y="86" width="14" height="16" fill="#d9b28a"/>
+    <path d="M80 100Q100 118 120 100" stroke="#ece6da" stroke-width="3" fill="none"/>
+    <ellipse cx="83" cy="72" rx="3" ry="5" fill="#ddb68c"/><ellipse cx="117" cy="72" rx="3" ry="5" fill="#ddb68c"/>
+    <ellipse cx="100" cy="71" rx="17" ry="21" fill="#e8c39b"/>
+    <path d="M89 64h7M104 64h7" stroke="#1b1b1f" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="93" cy="69" rx="2.2" ry="2.6" fill="#1b1b1f"/><ellipse cx="107" cy="69" rx="2.2" ry="2.6" fill="#1b1b1f"/>
+    <path d="M100 70v6" stroke="#c49a72" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M92 84q8-4 16 0" stroke="#1b1b1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M94 88q6 2 12 0q-1 12-6 16q-5-4-6-16z" fill="#1b1b1f"/>
+    <path d="M84 76q1 10 6 14M116 76q-1 10-6 14" stroke="#1b1b1f" stroke-width="1.2" fill="none"/>
+    <path d="M84 52L81 20Q100 13 119 20L116 52Z" fill="#121217" stroke="${rim}" stroke-width="1.2"/>
+    <path d="M90 22L91 48" stroke="#2a2a33" stroke-width="2"/>
+    <rect x="80" y="48" width="40" height="9" rx="3" fill="#0c0c10"/>
+  </svg>`;
 }
 
-function handleChoice(type) {
-    const feedbackBox = document.getElementById("feedback-box");
-    const feedbackText = document.getElementById("feedback-text");
+/* ---------- Ottoman character: a Janissary officer ---------- */
+function ottomanOfficer(){
+  const rim='rgba(200,215,235,.55)';
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated Janissary officer in a white turban with a tall red cap, a crimson robe, and a bow case">
+    <ellipse cx="100" cy="289" rx="72" ry="8" fill="rgba(0,0,0,.4)"/>
+    <path d="M138 168L164 178L160 252L140 247Z" fill="#6b4428" stroke="#3d2616" stroke-width="1.5"/>
+    <path d="M142 182L160 188" stroke="#c79a4a" stroke-width="2"/>
+    <path d="M150 196Q190 214 166 248" stroke="#3c4046" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="86" cy="284" rx="12" ry="5" fill="#e3c34c"/><ellipse cx="114" cy="284" rx="12" ry="5" fill="#e3c34c"/>
+    <path d="M72 110Q62 118 60 142L50 282Q100 292 150 282L140 142Q138 118 128 110Z" fill="#a3204c" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M100 112V282M84 196L76 282M116 196L124 282M66 200L58 278M134 200L142 278" stroke="#7d1739" stroke-width="2" fill="none"/>
+    <g fill="#e2b955"><circle cx="100" cy="120" r="2.2"/><circle cx="100" cy="129" r="2.2"/><circle cx="100" cy="138" r="2.2"/><circle cx="100" cy="147" r="2.2"/></g>
+    <path d="M72 110Q50 118 48 150L54 172L80 160Z" fill="#ad2654" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M128 110Q150 118 152 150L146 172L120 160Z" fill="#ad2654" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M54 164L80 158L97 178L85 186Z" fill="#d9973c"/><path d="M146 164L120 158L103 178L115 186Z" fill="#d9973c"/>
+    <path d="M62 166L72 176M70 163L80 174M78 161L88 172M138 166L128 176M130 163L120 174M122 161L112 172" stroke="#a86a22" stroke-width="1.5"/>
+    <path d="M66 150Q100 160 134 150L134 161Q100 171 66 161Z" fill="#cfccc3"/>
+    <path d="M66 155Q100 165 134 155" stroke="#6f747b" stroke-width="2" fill="none"/>
+    <ellipse cx="100" cy="182" rx="11" ry="7" fill="#e2b48c"/>
+    <path d="M93 180q7 3 14 0M94 184q6 2 12 0" stroke="#b98a63" stroke-width="1.2" fill="none"/>
+    <rect x="93" y="92" width="14" height="18" fill="#d6a67e"/>
+    <path d="M85 110Q100 119 115 110" stroke="#7d1739" stroke-width="4" fill="none"/>
+    <ellipse cx="100" cy="80" rx="15" ry="18" fill="#e4b48c"/>
+    <path d="M90 76h7M103 76h7" stroke="#4a2c18" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="94" cy="80" rx="2" ry="2.4" fill="#1b1b1f"/><ellipse cx="106" cy="80" rx="2" ry="2.4" fill="#1b1b1f"/>
+    <path d="M100 81v6" stroke="#c08f68" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M86 84Q88 104 100 107Q112 104 114 84Q110 95 100 96Q90 95 86 84Z" fill="#6b3f22"/>
+    <path d="M92 90Q100 86 108 90" stroke="#6b3f22" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M93 42L94 8Q100 1 106 8L107 42Z" fill="#b02a3a" stroke="${rim}" stroke-width="1.2"/>
+    <ellipse cx="100" cy="54" rx="29" ry="20" fill="#f3f1ea" stroke="#cfcac0" stroke-width="1.5"/>
+    <path d="M74 52Q100 38 126 50M76 60Q100 46 124 60M80 44Q96 50 118 40" stroke="#cfcac0" stroke-width="1.6" fill="none"/>
+    <ellipse cx="100" cy="68" rx="24" ry="7" fill="#e9e6dd" stroke="#cfcac0" stroke-width="1.2"/>
+  </svg>`;
+}
+/* ---------- Mughal character: a matchlock infantryman ---------- */
+function mughalSoldier(){
+  const rim='rgba(200,215,235,.55)', skin='#8a5a3c', jama='#8fa4d6';
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated Mughal infantryman in a red turban and blue robe, carrying a matchlock musket, shield, and powder horn">
+    <defs><pattern id="chk-mg" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H12M0 0V12" stroke="#8a2e3a" stroke-width="1.1" opacity=".55"/></pattern></defs>
+    <ellipse cx="100" cy="289" rx="70" ry="8" fill="rgba(0,0,0,.4)"/>
+    <circle cx="54" cy="186" r="28" fill="#2b2d33" stroke="${rim}" stroke-width="1.5"/>
+    <rect x="85" y="228" width="12" height="50" rx="5" fill="#7fc38a"/><rect x="103" y="228" width="12" height="50" rx="5" fill="#7fc38a"/>
+    <path d="M80 276Q90 272 98 278L96 286Q84 288 76 284Z" fill="#8a5f3c"/><path d="M102 278Q112 272 122 278Q128 276 132 272Q130 284 118 287L104 286Z" fill="#8a5f3c"/>
+    <path d="M74 106Q64 112 62 140L56 236Q100 245 144 236L138 140Q136 112 126 106Z" fill="${jama}" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M74 106Q64 112 62 140L56 236Q100 245 144 236L138 140Q136 112 126 106Z" fill="url(#chk-mg)"/>
+    <path d="M90 200L84 238M110 200L116 238M100 196V240" stroke="#6f84b8" stroke-width="2" fill="none"/>
+    <path d="M124 108L80 172" stroke="#8a6a48" stroke-width="9" stroke-linecap="round"/>
+    <rect x="104" y="128" width="12" height="10" rx="1.5" fill="none" stroke="#e2b955" stroke-width="2.5" transform="rotate(-34 110 133)"/>
+    <path d="M80 104L94 106L96 176L84 196L76 176Z" fill="#e0562c" stroke="#b8391c" stroke-width="1"/>
+    <path d="M84 110L86 180M90 110L91 176" stroke="#f39a3c" stroke-width="1.5"/>
+    <path d="M66 166Q100 178 134 166L132 182Q100 194 68 182Z" fill="#e0562c" stroke="#b8391c" stroke-width="1"/>
+    <path d="M70 172Q100 184 130 172" stroke="#f39a3c" stroke-width="1.5" fill="none"/>
+    <path d="M116 184L130 182L132 212L120 214Z" fill="#e0562c"/>
+    <path d="M60 168Q48 176 52 194Q58 204 74 200Q64 194 64 182Q66 174 74 172Z" fill="#9a7148" stroke="#5c3f24" stroke-width="1.2"/>
+    <ellipse cx="53" cy="196" rx="7" ry="6" fill="#e2b955"/>
+    <path d="M128 112L150 150L132 172" stroke="${jama}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M128 112L150 150L132 172" stroke="url(#chk-mg)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <ellipse cx="130" cy="174" rx="6" ry="7" fill="${skin}"/>
+    <path d="M182 22Q176 72 118 106" stroke="#d9893a" stroke-width="2" fill="none"/>
+    <path d="M80 108L190 34" stroke="#b9c0c8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 162L82 107" stroke="#6b3f22" stroke-width="10" stroke-linecap="round"/>
+    <path d="M26 162L34 154" stroke="#3d2616" stroke-width="10"/>
+    <path d="M72 114L60 156L46 144" stroke="${jama}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M72 114L60 156L46 144" stroke="url(#chk-mg)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <ellipse cx="44" cy="142" rx="7" ry="6" fill="${skin}"/>
+    <path d="M74 104Q84 98 90 108Q82 116 72 112Z" fill="#e88a2c"/>
+    <rect x="93" y="88" width="14" height="18" fill="#7a4d33"/>
+    <path d="M88 106L100 114L112 106" stroke="#6f84b8" stroke-width="3" fill="none"/>
+    <ellipse cx="100" cy="78" rx="14" ry="17" fill="${skin}"/>
+    <path d="M91 73h6M103 73h6" stroke="#1b1b1f" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="94" cy="77" rx="2" ry="2.4" fill="#1b1b1f"/><ellipse cx="106" cy="77" rx="2" ry="2.4" fill="#1b1b1f"/>
+    <path d="M100 78v6" stroke="#6e4430" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M92 88Q100 84 108 88" stroke="#1b1b1f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M81 71Q72 42 100 36Q130 40 121 69Q112 63 100 64Q88 64 81 71Z" fill="#c0303a" stroke="${rim}" stroke-width="1.2"/>
+    <path d="M80 60Q100 48 122 56M82 50Q102 40 120 46M86 67Q104 56 121 63" stroke="#f2c14e" stroke-width="1.6" fill="none"/>
+  </svg>`;
+}
+/* ---------- Spanish character: a nobleman in black doublet ---------- */
+function spanishNoble(){
+  const rim='rgba(200,215,235,.55)', skin='#e8c09c', red='#c8453f', dred='#8e1f22';
+  const sleeve=d=>`<path d="${d}" stroke="${red}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${dred}" stroke-width="15" stroke-dasharray="2 5" stroke-linejoin="round" fill="none" opacity=".55"/>`;
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated Spanish nobleman in a black cap and doublet with red puffed sleeves, red breeches, and a sword">
+    <ellipse cx="100" cy="289" rx="64" ry="8" fill="rgba(0,0,0,.4)"/>
+    <path d="M124 178L152 270" stroke="#0c0c10" stroke-width="5" stroke-linecap="round"/>
+    <rect x="86" y="218" width="11" height="60" rx="5" fill="#b8323a"/><rect x="103" y="218" width="11" height="60" rx="5" fill="#b8323a"/>
+    <ellipse cx="90" cy="281" rx="10" ry="5" fill="#0c0c10"/><ellipse cx="110" cy="281" rx="10" ry="5" fill="#0c0c10"/>
+    <path d="M72 176Q60 200 72 226Q86 233 100 223Q114 233 128 226Q140 200 128 176Z" fill="${dred}" stroke="${rim}" stroke-width="1.2"/>
+    <path d="M72 190L90 182M70 204L96 192M74 218L100 204M104 204L126 218M104 192L130 204M110 182L128 190" stroke="#d65a4e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M76 108Q66 114 66 134L70 196Q100 205 130 196L134 134Q134 114 124 108Z" fill="#141418" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M100 112V198" stroke="#26262e" stroke-width="1.5"/>
+    <path d="M69 168Q100 177 131 168" stroke="#050507" stroke-width="6" fill="none"/>
+    <g fill="#d4a73a"><circle cx="78" cy="171" r="1.8"/><circle cx="88" cy="173" r="1.8"/><circle cx="100" cy="174" r="1.8"/><circle cx="112" cy="173" r="1.8"/></g>
+    ${sleeve('M64 136L64 194')}
+    <rect x="56" y="194" width="16" height="8" rx="2" fill="#efe9dc"/>
+    <ellipse cx="64" cy="210" rx="6" ry="8" fill="${skin}"/>
+    <path d="M76 108Q60 114 58 138L72 142Z" fill="#141418" stroke="${rim}" stroke-width="1.2"/>
+    ${sleeve('M132 122L152 150L134 166')}
+    <path d="M124 108Q140 114 142 136L128 132Z" fill="#141418" stroke="${rim}" stroke-width="1.2"/>
+    <rect x="127" y="162" width="14" height="7" rx="2" fill="#efe9dc" transform="rotate(-38 134 166)"/>
+    <path d="M126 172L140 140" stroke="#d4a73a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="141" cy="137" r="4.5" fill="#d4a73a"/>
+    <path d="M116 168Q124 182 134 176M120 176Q130 160 138 170" stroke="#d4a73a" stroke-width="2.4" fill="none"/>
+    <ellipse cx="129" cy="174" rx="7" ry="6" fill="${skin}"/>
+    <rect x="93" y="88" width="14" height="12" fill="#ddb18c"/>
+    <path d="M86 96L114 96L117 110L100 117L83 110Z" fill="#efe9dc" stroke="#cfc6b4" stroke-width="1"/>
+    <path d="M86 104l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3" stroke="#b5413a" stroke-width="1.1" fill="none"/>
+    <ellipse cx="100" cy="76" rx="14" ry="17" fill="${skin}"/>
+    <path d="M91 71h6M103 71h6" stroke="#4a2c18" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="94" cy="75" rx="2" ry="2.4" fill="#2b3a4a"/><ellipse cx="106" cy="75" rx="2" ry="2.4" fill="#2b3a4a"/>
+    <path d="M100 76v6" stroke="#c79a76" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M86 76Q86 100 100 104Q114 100 114 76Q110 90 100 91Q90 90 86 76Z" fill="#7a4a2a"/>
+    <path d="M92 86Q100 82 108 86" stroke="#7a4a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M86 62Q85 70 87 76M114 62Q115 70 113 76" stroke="#6b4024" stroke-width="3" fill="none"/>
+    <g transform="rotate(-7 100 58)"><path d="M74 60Q76 42 102 41Q126 43 128 60Z" fill="#111114" stroke="${rim}" stroke-width="1.2"/>
+    <ellipse cx="101" cy="60" rx="29" ry="7" fill="#0b0b0e" stroke="${rim}" stroke-width="1.2"/></g>
+  </svg>`;
+}
+/* ---------- Japanese character: a daimyo in kataginu ---------- */
+function japanDaimyo(){
+  const rim='rgba(200,215,235,.55)', skin='#e6c19c', robe='#2b2f48', vest='#1d2140', gold='#c9a227';
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated Japanese daimyo with a topknot, winged vest, striped trousers, and two swords">
+    <ellipse cx="100" cy="289" rx="70" ry="8" fill="rgba(0,0,0,.4)"/>
+    <path d="M122 180L168 228" stroke="#0c0c10" stroke-width="6" stroke-linecap="round"/>
+    <path d="M118 186L156 226" stroke="#0c0c10" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="78" cy="284" rx="13" ry="5" fill="#f2efe8"/><ellipse cx="122" cy="284" rx="13" ry="5" fill="#f2efe8"/>
+    <path d="M70 172L54 280L97 283L100 206L103 283L146 280L130 172Z" fill="#5b5f6e" stroke="${rim}" stroke-width="1.2"/>
+    <path d="M64 200L60 278M74 196L70 280M84 196L84 280M116 196L116 280M126 196L130 280M136 200L140 278" stroke="#474a57" stroke-width="1.6"/>
+    <path d="M78 108Q72 112 72 130L74 176H126L128 130Q128 112 122 108Z" fill="${robe}"/>
+    <path d="M90 106L100 130L110 106" stroke="#efece4" stroke-width="3" fill="none"/>
+    <path d="M78 116L64 160L62 196" stroke="${robe}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M122 116L140 150L128 168" stroke="${robe}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M40 106L88 104L90 118L44 122Z" fill="${vest}" stroke="${rim}" stroke-width="1.4"/>
+    <path d="M160 106L112 104L110 118L156 122Z" fill="${vest}" stroke="${rim}" stroke-width="1.4"/>
+    <path d="M80 112L92 112L96 174L78 174Z" fill="${vest}" stroke="${rim}" stroke-width="1.2"/>
+    <path d="M108 112L120 112L122 174L104 174Z" fill="${vest}" stroke="${rim}" stroke-width="1.2"/>
+    <circle cx="87" cy="136" r="5" fill="none" stroke="${gold}" stroke-width="1.6"/><circle cx="113" cy="136" r="5" fill="none" stroke="${gold}" stroke-width="1.6"/>
+    <rect x="72" y="170" width="56" height="9" fill="#8a6d2a"/>
+    <path d="M118 174L146 158" stroke="#e8e2d0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M122 172l4 -2M128 168l4 -2M134 165l4 -2M140 161l4 -2" stroke="#1b1b1f" stroke-width="2"/>
+    <ellipse cx="118" cy="175" rx="3.5" ry="5" fill="${gold}"/>
+    <path d="M114 182L134 172" stroke="#e8e2d0" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="129" cy="168" rx="6" ry="7" fill="${skin}"/>
+    <path d="M62 196L56 228" stroke="#e8e2d0" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="62" cy="198" rx="6" ry="7" fill="${skin}"/>
+    <rect x="93" y="88" width="14" height="16" fill="#d9b28a"/>
+    <ellipse cx="100" cy="78" rx="15" ry="19" fill="${skin}"/>
+    <ellipse cx="100" cy="64" rx="11" ry="6" fill="#d3b494"/>
+    <path d="M86 66Q84 82 88 90M114 66Q116 82 112 90" stroke="#121214" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M97 66V52Q100 48 103 52V66Z" fill="#121214"/><rect x="96" y="60" width="8" height="2.5" fill="#efece4"/>
+    <path d="M90 74l7 2M110 74l-7 2" stroke="#121214" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="94" cy="79" rx="2" ry="2.2" fill="#1b1b1f"/><ellipse cx="106" cy="79" rx="2" ry="2.2" fill="#1b1b1f"/>
+    <path d="M100 80v6" stroke="#c49a72" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M91 90Q95 88 99 90M101 90Q105 88 109 90" stroke="#121214" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M98 95h4l-2 5z" fill="#121214"/>
+  </svg>`;
+}
+/* ---------- Inca character: a Sapa Inca ---------- */
+function incaRuler(){
+  const rim='rgba(86,194,240,.6)', skin='#b37750', red='#c33a2e', gold='#e2b544';
+  let star=''; for(let i=0;i<12;i++){ const r=i%2?5:11, t=(i*30-90)*Math.PI/180; star+=`${(56+r*Math.cos(t)).toFixed(1)},${(112+r*Math.sin(t)).toFixed(1)} `; }
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated Inca ruler in a checkered tunic and red cape with a fringed headband, gold ear spools, and a star-headed mace">
+    <defs><pattern id="tc-in" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f1ece0"/><rect width="5" height="5" fill="#1a1a1a"/><rect x="5" y="5" width="5" height="5" fill="#1a1a1a"/></pattern></defs>
+    <ellipse cx="100" cy="289" rx="66" ry="8" fill="rgba(0,0,0,.4)"/>
+    <path d="M64 104Q44 150 48 252H152Q156 150 136 104Z" fill="#7a2a2a" stroke="${rim}" stroke-width="1.5"/>
+    <rect x="86" y="234" width="10" height="48" rx="4" fill="${skin}"/><rect x="104" y="234" width="10" height="48" rx="4" fill="${skin}"/>
+    <ellipse cx="90" cy="284" rx="11" ry="4.5" fill="#c49a5c"/><ellipse cx="110" cy="284" rx="11" ry="4.5" fill="#c49a5c"/>
+    <path d="M72 106H128L133 242H67Z" fill="url(#tc-in)" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M80 106L100 134L120 106Z" fill="${red}"/>
+    <rect x="67" y="228" width="66" height="14" fill="${red}"/>
+    <path d="M69 238l5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6 5 6" stroke="${gold}" stroke-width="1.5" fill="none"/>
+    <path d="M56 120V284" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="${star}" fill="${gold}" stroke="#8a6d2a" stroke-width="1"/>
+    <path d="M74 112L62 150L58 172" stroke="${skin}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M126 112L140 150L138 182" stroke="${skin}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="57" y="140" width="12" height="4" fill="${gold}" transform="rotate(20 63 142)"/><rect x="133" y="140" width="12" height="4" fill="${gold}" transform="rotate(-20 139 142)"/>
+    <ellipse cx="58" cy="176" rx="6.5" ry="7" fill="${skin}"/><ellipse cx="138" cy="186" rx="6" ry="7" fill="${skin}"/>
+    <rect x="93" y="90" width="14" height="16" fill="#a56b46"/>
+    <ellipse cx="100" cy="80" rx="14" ry="17" fill="${skin}"/>
+    <path d="M85 80Q84 56 100 54Q116 56 115 80L113 70Q100 63 87 70Z" fill="#141414"/>
+    <rect x="84" y="62" width="32" height="7" rx="2" fill="${gold}"/>
+    <path d="M88 62v7M93 62v7M98 62v7M103 62v7M108 62v7M113 62v7" stroke="${red}" stroke-width="1.6"/>
+    <rect x="91" y="69" width="18" height="8" fill="#c8102e"/>
+    <path d="M93 69v8M96 69v8M99 69v8M102 69v8M105 69v8M108 69v8" stroke="#8e0c22" stroke-width="1"/>
+    <path d="M96 62Q93 46 96 36Q99 46 98 62Z" fill="#f2efe6"/><path d="M104 62Q107 46 104 36Q101 46 102 62Z" fill="#f2efe6"/>
+    <path d="M95 40Q96 36 96 36Q97 38 97 41Z" fill="#141414"/><path d="M105 40Q104 36 104 36Q103 38 103 41Z" fill="#141414"/>
+    <circle cx="85" cy="84" r="5.5" fill="${gold}" stroke="#8a6d2a" stroke-width="1"/><circle cx="115" cy="84" r="5.5" fill="${gold}" stroke="#8a6d2a" stroke-width="1"/>
+    <path d="M91 80h6M103 80h6" stroke="#141414" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="94" cy="84" rx="2" ry="2.3" fill="#141414"/><ellipse cx="106" cy="84" rx="2" ry="2.3" fill="#141414"/>
+    <path d="M100 84v6" stroke="#8a5536" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M95 93Q100 95 105 93" stroke="#6e3a24" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function charOrEmblem(id){ return id==='ming'?mingOfficial(): id==='ottoman'?ottomanOfficer(): id==='mughal'?mughalSoldier(): id==='spain'?spanishNoble(): id==='japan'?japanDaimyo(): id==='inca'?incaRuler(): emblem(id); }
 
-    if (type !== "bureaucrat") {
-        state.resources[type]--;
-    }
-
-    if (type === "bureaucrat") {
-        state.fiefs[currentTarget] = "Bureaucrat";
-        feedbackText.innerHTML = `<strong>State Bureaucracy Established:</strong> You replaced the feudal lord of <em>${currentTarget}</em> with a salaried bureaucrat loyal directly to the Crown. <em>${currentTarget}</em> will never rebel again!`;
-    } else {
-        feedbackText.innerHTML = `<strong>Temporary Peace:</strong> You used <strong>${type.toUpperCase()}</strong> to placate <em>${currentTarget}</em>. However, the feudal noble retains power and may rebel again...`;
-    }
-
-    document.getElementById("options-box").style.display = "none";
-    feedbackBox.style.display = "block";
+/* ---------- Cultural arch frames ---------- */
+function arch(id){
+  const P={
+    spain:'M40 420V180C40 110 90 52 150 22C210 52 260 110 260 180V420',
+    ottoman:'M40 420V205C40 140 118 118 150 32C182 118 260 140 260 205V420',
+    mughal:'M40 420V200a22 22 0 0 1 20-40a24 24 0 0 1 30-36a26 26 0 0 1 40-26a20 20 0 0 1 20-40a20 20 0 0 1 20 40a26 26 0 0 1 40 26a24 24 0 0 1 30 36a22 22 0 0 1 20 40V420'
+  };
+  const inner='transform="translate(150 420) scale(.9) translate(-150 -420)"';
+  const torii = `<g fill="#2f5fc4" stroke="var(--trim)" stroke-width="1.5"><rect x="62" y="96" width="18" height="322"/><rect x="220" y="96" width="18" height="322"/><rect x="34" y="140" width="232" height="14"/><path d="M14 72Q150 50 286 72L282 92Q150 72 18 92Z"/><rect x="40" y="92" width="220" height="12"/><rect x="143" y="104" width="14" height="36"/></g><path d="M12 418H288" stroke="var(--trim)" stroke-width="3"/>`;
+  if(id==='inca') return `<svg class="arch" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M58 418L94 62H206L242 418" fill="var(--arch-fill)" stroke="var(--trim)" stroke-width="3"/><path d="M82 418L113 90H187L218 418" fill="none" stroke="var(--trim)" stroke-width="1.5" opacity=".55"/><path d="M86 62H214M90 50H210" stroke="var(--trim)" stroke-width="3"/><path d="M12 418H288" stroke="var(--trim)" stroke-width="3"/></svg>`;
+  if(id==='japan') return `<svg class="arch" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${torii}</svg>`;
+  const body = id==='ming'
+    ? `<circle cx="150" cy="222" r="138" fill="var(--arch-fill)" stroke="var(--trim)" stroke-width="3"/><circle cx="150" cy="222" r="124" fill="none" stroke="var(--trim)" stroke-width="1.5" opacity=".55"/><path d="M12 418H288" stroke="var(--trim)" stroke-width="3"/>`
+    : `<path d="${P[id]}" fill="var(--arch-fill)" stroke="var(--trim)" stroke-width="3"/><path d="${P[id]}" ${inner} fill="none" stroke="var(--trim)" stroke-width="1.5" opacity=".55"/><path d="M20 418H280" stroke="var(--trim)" stroke-width="3"/>`;
+  return `<svg class="arch" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${body}</svg>`;
 }
 
-function advanceRound() {
-    state.round++;
-    updateUI();
+/* ---------- Extra characters for the reign ---------- */
+function bishopChar(){
+  const rim='rgba(212,175,85,.55)', gold='#d4af55';
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated archbishop in a white mitre and red cope holding a crozier">
+    <ellipse cx="100" cy="289" rx="70" ry="8" fill="rgba(0,0,0,.4)"/>
+    <path d="M74 118Q66 128 64 160L58 282Q100 291 142 282L136 160Q134 128 126 118Z" fill="#ece6d8"/>
+    <path d="M70 106Q50 140 46 200L44 270Q70 278 86 270L93 128H107L114 270Q130 278 156 270L154 200Q150 140 130 106Z" fill="#9e1f2c" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M93 128L86 270M107 128L114 270" stroke="${gold}" stroke-width="6"/>
+    <path d="M60 160Q56 210 58 262M140 160Q144 210 142 262" stroke="#7d1722" stroke-width="2" fill="none"/>
+    <path d="M40 62V284" stroke="${gold}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 66Q38 38 60 40Q76 44 71 60Q66 72 54 66" stroke="${gold}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="45" cy="170" rx="7" ry="8" fill="#e8c39b"/>
+    <path d="M80 106Q100 122 120 106L116 98Q100 110 84 98Z" fill="${gold}"/>
+    <rect x="93" y="92" width="14" height="10" fill="#ddb18c"/>
+    <ellipse cx="100" cy="82" rx="14" ry="17" fill="#e8c39b"/>
+    <path d="M91 76h6M103 76h6" stroke="#8a8a8a" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="94" cy="80" rx="2" ry="2.4" fill="#1b1b1f"/><ellipse cx="106" cy="80" rx="2" ry="2.4" fill="#1b1b1f"/>
+    <path d="M100 81v6" stroke="#c49a72" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M87 86Q88 104 100 108Q112 104 113 86Q109 96 100 97Q91 96 87 86Z" fill="#cfcbc3"/>
+    <path d="M80 68L84 34Q92 22 100 12Q108 22 116 34L120 68Z" fill="#f3efe4" stroke="${gold}" stroke-width="1.5"/>
+    <path d="M100 14V68M81 62H119" stroke="${gold}" stroke-width="5"/>
+  </svg>`;
+}
+function scholarChar(){
+  const rim='rgba(212,175,85,.55)', green='#2e6b4f', skin='#c99872';
+  return `<svg class="char" viewBox="0 0 200 300" role="img" aria-label="Illustrated religious scholar in a white turban and green robe holding a book">
+    <ellipse cx="100" cy="289" rx="68" ry="8" fill="rgba(0,0,0,.4)"/>
+    <path d="M76 112Q66 120 64 150L58 282Q100 291 142 282L136 150Q134 120 124 112Z" fill="#ece6d8"/>
+    <path d="M74 108Q56 124 54 170L50 280Q70 285 88 280L94 118Z" fill="${green}" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M126 108Q144 124 146 170L150 280Q130 285 112 280L106 118Z" fill="${green}" stroke="${rim}" stroke-width="1.5"/>
+    <path d="M74 116L64 152L82 166M126 116L136 152L118 166" stroke="${green}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="83" y="150" width="34" height="26" rx="2" fill="#6b2a1c" stroke="#d4af55" stroke-width="2"/>
+    <path d="M100 150V176" stroke="#d4af55" stroke-width="1.2"/>
+    <ellipse cx="82" cy="166" rx="6" ry="7" fill="${skin}"/><ellipse cx="118" cy="166" rx="6" ry="7" fill="${skin}"/>
+    <rect x="93" y="90" width="14" height="14" fill="#b98a66"/>
+    <ellipse cx="100" cy="80" rx="14" ry="17" fill="${skin}"/>
+    <path d="M91 74h6M103 74h6" stroke="#8a8a8a" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="94" cy="78" rx="2" ry="2.4" fill="#1b1b1f"/><ellipse cx="106" cy="78" rx="2" ry="2.4" fill="#1b1b1f"/>
+    <path d="M100 79v6" stroke="#a87a58" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M86 82Q88 114 100 120Q112 114 114 82Q110 94 100 95Q90 94 86 82Z" fill="#d9d6cf"/>
+    <path d="M92 88Q100 84 108 88" stroke="#d9d6cf" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="100" cy="58" rx="23" ry="15" fill="#f5f3ec" stroke="#cfcac0" stroke-width="1.5"/>
+    <path d="M80 56Q100 46 120 54M82 64Q100 54 118 62" stroke="#cfcac0" stroke-width="1.5" fill="none"/>
+  </svg>`;
+}
+const ART = {noble:()=>spanishNoble(), janissary:()=>ottomanOfficer(), soldier:()=>mughalSoldier(), official:()=>mingOfficial(), bishop:bishopChar, scholar:scholarChar};
+
+/* ---------- Reign: scenarios ---------- */
+const TITLES = ['King','Queen','Sultan','Emperor','Empress'];
+const START = {stats:{central:2,law:2,taxes:2,military:2,bureaucracy:2}, unrest:3};
+const SCEN = [
+  {role:'Noble', who:'The duke of the northern hills', art:'noble', title:'The duke behind his walls', parallel:'spain',
+   text:'The duke rules the northern hills from three stone castles. He keeps his own army, charges tolls to every merchant on his roads, and ignores your royal judges. Every other noble is watching to see what you do.',
+   choices:[
+    {text:'Send the royal army and its cannons to tear down his castles.', d:{central:2,military:1,unrest:2},
+     result:'Your cannons crack his walls in a week. The duke surrenders, and other nobles quietly stop building towers — but many of them now fear and resent you.'},
+    {text:'Make him a royal councilor if he hands his tolls over to the crown.', d:{central:1,taxes:1,unrest:-1},
+     result:'The duke accepts the honor, and the tolls flow to your treasury. But he still has his army, and now he sits close to the throne.'},
+    {text:'Let him keep his tolls in exchange for an oath of loyalty.', d:{central:-1,unrest:-1},
+     result:'The oath costs him nothing. Within a year, two more nobles start charging their own tolls.'}],
+   history:'In the 1480s, Ferdinand and Isabella ordered many nobles’ castles in Galicia torn down and used a royal police force, the Santa Hermandad, to enforce royal justice. Cannons had made old castle walls far less safe.'},
+  {role:'General', who:'The commander of the nobles’ troops', art:'janissary', title:'An army you don’t control', parallel:'ottoman',
+   text:'Your army is made of soldiers that nobles lend you for a few months each year. Their commander warns that the nobles will call their men home unless you give them more land. You need an army that answers only to you.',
+   choices:[
+    {text:'Create a permanent, paid infantry armed with guns and loyal only to you.', d:{military:3,central:1,unrest:1},
+     result:'Your new soldiers drill all year and master the musket. They answer only to you — but you will need steady taxes to pay them, and the nobles resent losing their role.'},
+    {text:'Hire foreign mercenaries for the next war.', d:{military:1,unrest:1},
+     result:'The mercenaries fight well while they are paid. When your payments run late, they loot one of your own towns.'},
+    {text:'Give the nobles more land so they keep sending troops.', d:{military:1,central:-2,unrest:-1},
+     result:'The nobles keep sending soldiers, but those soldiers stay loyal to their lords, not to you.'}],
+   history:'The Ottoman sultans built the Janissaries, a permanent, paid infantry recruited through the devshirme and loyal only to the sultan. During the 1400s they adopted firearms, and they helped Mehmed II capture Constantinople in 1453.'},
+  {role:'Official', who:'The chancellor', art:'official', title:'The chancellor who knows too much', parallel:'ottoman',
+   text:'Your chancellor controls every report that reaches your desk. He gives important jobs to his friends, and officials now fear him more than they fear you. A rumor says he is plotting against you.',
+   choices:[
+    {text:'Execute him for treason and abolish the office of chancellor.', d:{central:3,bureaucracy:1,unrest:2},
+     result:'With no chancellor, every ministry now reports straight to you. But the hunt for his allies spreads fear through the government for years.'},
+    {text:'Split his job among six ministers who each report to you.', d:{central:2,bureaucracy:2},
+     result:'No single official can block you now. You have far more paperwork to read, but you see everything.'},
+    {text:'Keep him — he runs the government well.', d:{bureaucracy:1,central:-2},
+     result:'The government runs smoothly — for the chancellor. You learn about decisions only after he has made them.'}],
+   history:'In 1453, Mehmed II executed his powerful grand vizier, Çandarlı Halil Pasha, and filled top posts with officials trained through the devshirme — men who owed everything to the sultan.'},
+  {role:'Noble', who:'The great landholders', art:'noble', title:'The fields nobody counts', parallel:'mughal',
+   text:'Your treasury is nearly empty. The great landholders hide fields from your tax collectors and pay whatever amount they choose. Without money, you cannot pay soldiers or officials.',
+   choices:[
+    {text:'Measure every field and set taxes by the average harvest, collected in cash by royal officials.', d:{taxes:3,bureaucracy:1,unrest:1},
+     result:'The survey takes years and the landholders complain, but tax money now flows in steadily and predictably.'},
+    {text:'Let the landholders collect taxes themselves and send you a share.', d:{taxes:1,central:-1},
+     result:'Money arrives with less effort, but the landholders keep most of it and decide who pays.'},
+    {text:'Raise taxes on the peasants you can already count.', d:{taxes:1,unrest:3},
+     result:'The peasants who already pay are squeezed harder. Riots break out in three villages.'}],
+   history:'Akbar’s finance minister, Raja Todar Mal, measured farmland and averaged ten years of harvests to set taxes, collected in cash (1580). In Japan, Toyotomi Hideyoshi’s nationwide land survey measured farmland and recorded how much rice each field produced.'},
+  {role:'Noble', who:'The lords of the old courts', art:'noble', title:'A different law in every valley', parallel:'ottoman',
+   text:'Every region of your kingdom follows its own customs, judged by local lords. A thief hanged in one valley goes free in the next. When your royal judges arrive, the lords’ courts refuse to recognize them.',
+   choices:[
+    {text:'Issue one royal law code for the whole kingdom, enforced by royal judges.', d:{law:3,central:1,unrest:1},
+     result:'Writing the code takes your scholars years, but soon the same crime brings the same punishment everywhere. The lords lose one of their oldest powers.'},
+    {text:'Allow local laws, but let anyone appeal to a royal court.', d:{law:2},
+     result:'People begin bringing their cases to your judges. Slowly, the royal courts become the ones that matter.'},
+    {text:'Leave the lords’ courts alone.', d:{law:-1,unrest:-1},
+     result:'The lords are pleased, but your laws stop at the edge of their lands.'}],
+   history:'Mehmed II’s law codes (kanunnames) set rules for taxes, crime, and government across the Ottoman Empire. Spain’s kingdoms, by contrast, kept their own separate laws (fueros) for centuries.'},
+  {role:'General', who:'Your victorious general', art:'soldier', title:'The hero who wants a province', parallel:'ottoman',
+   text:'Your general has just won a great victory. His soldiers cheer his name, and he asks for the conquered province as his family’s land forever. Saying no could anger his army; saying yes could create a new rival.',
+   choices:[
+    {text:'Pay him with the taxes from land he holds only while he serves you. His sons inherit nothing.', d:{military:1,central:2,unrest:1},
+     result:'The general grumbles but accepts. His wealth depends on your favor, and when he retires, the land returns to the crown.'},
+    {text:'Grant him the province for his family forever.', d:{military:1,central:-2,unrest:-1},
+     result:'He is grateful today. In twenty years, his grandson will be a duke with an army of his own.'},
+    {text:'Remove him from command before he grows too popular.', d:{central:1,military:-2,unrest:2},
+     result:'You remove the threat, but your best general is gone and his soldiers feel betrayed.'}],
+   history:'Ottoman timars and Mughal jagirs gave officers the right to collect taxes from land in exchange for service, but the grants could not be passed down to their children. This kept military leaders dependent on the ruler.'},
+  {role:'Official', who:'The governor of the eastern province', art:'official', title:'The governor who keeps the money', parallel:'mughal',
+   text:'The governor of your eastern province collects taxes but sends you less every year. He has built himself a palace and hired his own guards, and his officials call him “the little king.”',
+   choices:[
+    {text:'Split the job: a governor commands the troops, a separate finance officer handles money, both report to you, and both are moved every few years.', d:{central:2,bureaucracy:2},
+     result:'No one stays long enough or holds enough power to rebel. Taxes from the east return to normal.'},
+    {text:'Execute him in public as a warning.', d:{central:1,unrest:2},
+     result:'Other governors send their taxes on time — for now. The next governor rules the same way, just more carefully.'},
+    {text:'Accept his generous gifts and let it go.', d:{central:-2,taxes:-1},
+     result:'His gifts are lovely. Other governors notice and start keeping more money for themselves.'}],
+   history:'Akbar gave each Mughal province (subah) both a governor and a separate finance officer who reported to the emperor, and he regularly moved nobles to new posts so they could not build local power bases.'}
+];
+
+/* ---------- Reign: helpers and screens ---------- */
+const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const allGraded = () => STATES.every(s=>gradedCount(s.id)===STATS.length);
+const segBar = v => `<span class="segs">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span>`;
+const kTotal = r => STATS.reduce((t,k)=>t+r.stats[k.key],0);
+const kPct = r => Math.round(kTotal(r)/(STATS.length*10)*100);
+const ratingFor = p => p>=60?'A powerful, centralized state': p>=48?'A strong but divided state': p>=34?'A kingdom still ruled by its nobles':'A crown in name only';
+const statName = k => k==='unrest' ? 'Unrest' : STATS.find(s=>s.key===k).name;
+
+function kingdomRows(r){
+  return STATS.map(k=>`<div class="row static"><span class="ico">${ICONS[k.key]}</span><span><span class="name">${k.name}</span>${segBar(r.stats[k.key])}</span><span class="grade">${r.stats[k.key]}</span></div>`).join('')
+   + `<div class="row static unrest"><span class="ico">${ICONS.unrest}</span><span><span class="name">Unrest — 10 means rebellion</span>${segBar(r.unrest)}</span><span class="grade">${r.unrest}</span></div>`;
+}
+function deltaChips(d){
+  return `<div class="deltas">${Object.entries(d).map(([k,v])=>{
+    const good = k==='unrest' ? v<0 : v>0;
+    return `<span class="${good?'up':'down'}">${v>0?'+':'−'}${Math.abs(v)} ${statName(k)}</span>`;}).join('')}</div>`;
+}
+function kRadar(r,size){ return radar([{accent:'#2f7dff', vals:STATS.map(k=>r.stats[k.key]/2)}], size); }
+
+function renderSetup(){
+  const t = view.title || 'King';
+  return `<div class="cmp-head"><h1 class="display">Your reign begins</h1>
+    <p>You have studied how four real states built their power. Now it is your turn. Name your kingdom, choose your title, and face seven challengers who threaten your throne. Every decision changes your kingdom’s stats — and pushing too hard can spark a rebellion.</p></div>
+    <div class="panel orn setup-box">
+      <label class="field">Kingdom name<input id="kname" maxlength="40" placeholder="The Kingdom of Aravel" value="${esc(view.kname||'')}"></label>
+      <p class="field-label">Your title</p>
+      <div class="gbtns titles">${TITLES.map(x=>`<button data-title="${x}" aria-pressed="${x===t}">${x}</button>`).join('')}</div>
+      <p class="muted" style="font-size:14px;margin:16px 0">Your kingdom starts weak: every stat is at level 2 of 10, and unrest is at 3. If unrest reaches 10, your enemies rise against you.</p>
+      <button class="btn primary" data-action="begin">Begin your reign</button>
+    </div>`;
 }
 
-function endGame() {
-    document.getElementById("scenario-text").innerHTML = `<h3>Total Absolute Victory!</h3><p>By Round ${state.round}, you have successfully abolished the traditional feudal structure across Silverhold, Verdantia, Ironvale, and Misthaven. Every province is now directly governed by appointed royal bureaucrats loyal exclusively to the Crown!</p>`;
-    document.getElementById("options-box").innerHTML = "";
-    document.getElementById("feedback-box").style.display = "none";
+function renderScenario(r){
+  const sc=SCEN[r.step], p=r.pending, ps=STATES.find(s=>s.id===sc.parallel);
+  let panel;
+  if(p===null || p===undefined){
+    panel = `<p class="scen-text">${sc.text}</p><p class="grader-q">What do you do, ${esc(r.title)}?</p>
+      <div class="choices">${sc.choices.map((c,i)=>`<button data-action="choose" data-i="${i}"><b>${'ABC'[i]}</b><span>${c.text}</span></button>`).join('')}</div>`;
+  } else {
+    const c=sc.choices[p]; const fell=r.unrest>=10; const last=r.step===SCEN.length-1;
+    panel = `<div class="chosen"><b>${'ABC'[p]}</b><span>${c.text}</span></div>
+      <p class="scen-text">${c.result}</p>${deltaChips(c.d)}
+      <div class="parallel orn skin-${sc.parallel}"><small>Historical parallel: ${ps.name}</small><p>${sc.history}</p></div>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end"><button class="btn primary" data-action="next">${fell?'See what happens':last?'See your kingdom':'Next challenge'}</button></div>`;
+  }
+  return `<div class="stage reign" style="--accent:#2f7dff">
+    <header class="hero"><h1 class="display">${esc(r.name)}</h1><p class="sub">Ruled by the ${esc(r.title)}</p>
+      <div class="chips"><div class="chip"><small>Challenge</small><b>${r.step+1} of ${SCEN.length}</b></div><div class="chip"><small>Challenger</small><b>${sc.role}</b></div></div></header>
+    <section class="stats" aria-label="Your kingdom’s stats">${kingdomRows(r)}</section>
+    <figure class="emblem">${arch('spain')}${ART[sc.art]()}</figure>
+    <aside class="intel orn" aria-live="polite">
+      <div class="intel-top"><span class="tag">${sc.role}</span><span class="muted" style="font-size:14px">${sc.who}</span></div>
+      <h2 class="scen-title">${sc.title}</h2>${panel}</aside>
+    <section class="score orn"><small>Power score</small><div class="big display">${kPct(r)}%</div><div class="tiny">${kTotal(r)} of ${STATS.length*10} stat levels</div></section>
+    <section class="radar orn">${kRadar(r)}</section>
+  </div>`;
+}
 
-    for (let fief in state.fiefs) {
-        const cardEl = document.getElementById(`fief-${fief}`);
-        const mapEl = document.getElementById(`map-${fief}`);
-        const mapStatusEl = document.getElementById(`map-status-${fief}`);
+function renderFallen(r){
+  return `<div class="cmp-head"><h1 class="display">Rebellion! ${esc(r.name)} has fallen</h1>
+    <p>You made too many enemies too quickly. Angry nobles, soldiers, and priests rose together and drove the ${esc(r.title)} from the throne. Real rulers who centralized power usually did it step by step — pushing too hard, too fast, could cost them their crown.</p></div>
+    <div class="cmp"><div class="panel orn"><h2>Your decisions</h2>${decisionLog(r)}</div>
+    <div class="side"><div class="panel orn"><h2>Your kingdom when it fell</h2>${kRadar(r,320)}</div>
+    <div class="panel orn" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" data-action="restart-reign">Try again</button><button class="btn" data-action="reset-all">Reset the game</button></div></div></div>`;
+}
 
-        cardEl.classList.add("bureaucrat");
-        cardEl.querySelector(".status").innerText = "📜 Bureaucrat";
-        mapEl.classList.remove("active");
-        mapEl.classList.add("bureaucrat");
-        mapStatusEl.innerText = "📜 Royal Bureaucracy";
+function decisionLog(r){
+  return `<ol class="log">${r.log.map(l=>`<li><b>${SCEN[l.s].title}</b><span>${SCEN[l.s].choices[l.c].text}</span></li>`).join('')}</ol>`;
+}
+
+function renderWon(r){
+  const pct=kPct(r);
+  const list=[{name:esc(r.name), accent:'#2f7dff', pct, mine:true}, ...STATES.map(s=>({name:s.name, accent:s.accent, pct:Math.round(points(s.id)/(STATS.length*5)*100)}))].sort((a,b)=>b.pct-a.pct);
+  return `<div style="--accent:#2f7dff"><div class="cmp-head"><h1 class="display">${esc(r.name)}</h1><p>The ${esc(r.title)} has faced all seven challengers. Your kingdom’s final rating: <b style="color:var(--gold)">${ratingFor(pct)}</b>.</p></div>
+    <div class="cmp"><div>
+      <div class="panel orn"><h2>Your kingdom’s stats</h2><div class="stats">${kingdomRows(r)}</div></div>
+      <div class="panel orn" style="margin-top:18px"><h2>Your kingdom vs. the states you graded</h2><div class="board">${list.map((e,i)=>`<div class="entry ${e.mine?'mine':''}" style="--accent:${e.accent}"><span class="rank">${i+1}</span><span></span><span><b>${e.name}</b><div class="bar"><span style="width:${e.pct}%"></span></div></span><span class="pct">${e.pct}%</span></div>`).join('')}</div>
+        <p class="muted" style="font-size:13px;margin:10px 0 0">The other states are scored from your own grades.</p></div>
+      <div class="panel orn" style="margin-top:18px"><h2>Your decisions</h2>${decisionLog(r)}</div>
+    </div>
+    <div class="side"><div class="panel orn" style="text-align:center"><small class="muted">Power score</small><div class="display" style="font-size:54px;color:var(--gold)">${pct}%</div>${kRadar(r,320)}</div>
+      <div class="panel orn"><h2>Which of your decisions did the most to centralize power?</h2><p class="muted" style="margin:0 0 10px;font-size:14px">Name the real ruler who made a similar choice, and explain one cost of that decision.</p>
+        <textarea id="reign-reflect" aria-label="Your answer">${esc(r.reflection||'')}</textarea>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap"><button class="btn" data-action="restart-reign">Rule again</button><button class="btn primary" data-action="reset-all">Reset the game</button></div></div></div></div></div>`;
+}
+
+function renderReign(){
+  const r=store.reign;
+  if(!r) return renderSetup();
+  if(r.status==='fallen') return renderFallen(r);
+  if(r.status==='won') return renderWon(r);
+  return renderScenario(r);
+}
+
+function newReign(name,title){
+  return {name, title, step:0, stats:{...START.stats}, unrest:START.unrest, log:[], pending:null, status:'playing', reflection:''};
+}
+function reignClick(e){
+  const tb=e.target.closest('[data-title]');
+  if(tb){ view.title=tb.dataset.title; render(); return true; }
+  const a=e.target.closest('[data-action]'); if(!a) return false;
+  const act=a.dataset.action, r=store.reign;
+  if(act==='begin'){
+    const name=(view.kname||'').trim()||'The Kingdom of Aravel';
+    store.reign=newReign(name, view.title||'King'); save(); render(); window.scrollTo({top:0}); return true;
+  }
+  if(act==='choose' && r && (r.pending===null||r.pending===undefined)){
+    const i=+a.dataset.i, d=SCEN[r.step].choices[i].d;
+    for(const [k,v] of Object.entries(d)){
+      if(k==='unrest') r.unrest=Math.max(0,Math.min(10,r.unrest+v));
+      else r.stats[k]=Math.max(0,Math.min(10,r.stats[k]+v));
     }
+    r.log.push({s:r.step,c:i}); r.pending=i; save(); render(); return true;
+  }
+  if(act==='next' && r){
+    r.pending=null;
+    if(r.unrest>=10) r.status='fallen';
+    else if(r.step>=SCEN.length-1) r.status='won';
+    else r.step++;
+    save(); render(); window.scrollTo({top:0}); return true;
+  }
+  if(act==='reset-all'){
+    if(!confirm('Reset the whole game? This clears every grade and your kingdom, and returns to the start.')) return true;
+    store={grades:{},reflection:''}; save();
+    view.screen='home'; view.state=null; view.stat='central'; view.kname=''; view.title='King';
+    render(); window.scrollTo({top:0}); return true;
+  }
+  if(act==='restart-reign' && r){
+    store.reign=newReign(r.name, r.title); save(); render(); window.scrollTo({top:0}); return true;
+  }
+  return false;
 }
 
-updateUI();
+/* ---------- Storage ---------- */
+
+function load(){
+  try{ const s = localStorage.getItem(KEY); if(s){ const d = JSON.parse(s); if(d && d.grades) return d; } }catch(e){}
+  return {grades:{}, reflection:''};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+let store = load();
+let view = {screen:'home', state:null, stat:'central'};
+
+const gradeOf = (sid,k)=> (store.grades[sid]||{})[k];
+const gradedCount = sid => STATS.filter(s=>gradeOf(sid,s.key)).length;
+const points = sid => STATS.reduce((t,s)=>t+(PTS[gradeOf(sid,s.key)]||0),0);
+
+/* ---------- Radar ---------- */
+function radar(series, size=300){
+  const c=size/2, R=size/2-40, n=STATS.length;
+  const pt=(i,v)=>{const t=(-90+i*360/n)*Math.PI/180; return [c+R*v/5*Math.cos(t), c+R*v/5*Math.sin(t)];};
+  let g='';
+  for(let ring=1;ring<=5;ring++){
+    g+=`<polygon points="${STATS.map((_,i)=>pt(i,ring).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+  }
+  STATS.forEach((s,i)=>{
+    const [x,y]=pt(i,5); g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/>`;
+    const [lx,ly]=pt(i,5.6);
+    const anc = lx<c-8 ? 'end' : lx>c+8 ? 'start' : 'middle';
+    g+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" dominant-baseline="middle" font-size="12" fill="var(--muted)">${s.short}</text>`;
+  });
+  series.forEach(se=>{
+    const vals=se.vals||STATS.map(s=>PTS[gradeOf(se.id,s.key)]||0);
+    if(!vals.some(v=>v)) return;
+    g+=`<polygon points="${vals.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="${se.accent}" fill-opacity="${series.length>1?.12:.25}" stroke="${se.accent}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    vals.forEach((v,i)=>{ if(v){const [x,y]=pt(i,v); g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${se.accent}"/>`;} });
+  });
+  return `<svg viewBox="-56 -6 ${size+112} ${size+12}" role="img" aria-label="Radar chart of your grades">${g}</svg>`;
+}
+
+/* ---------- Rail ---------- */
+function renderRail(){
+  const r=document.getElementById('rail');
+  let h=`<button data-go="home" aria-label="Choose a state" title="Choose a state" aria-current="${view.screen==='home'}">${ICONS.home}</button><span class="sep"></span>`;
+  STATES.forEach(s=>{
+    const done=gradedCount(s.id)===STATS.length;
+    h+=`<button data-go="${s.id}" class="${done?'done':''}" aria-label="${s.name}" title="${s.name}" aria-current="${view.screen==='state'&&view.state===s.id}"><span class="dot" style="--c:${s.accent}"></span></button>`;
+  });
+  h+=`<span class="sep"></span><button data-go="compare" aria-label="Compare results" title="Compare results" aria-current="${view.screen==='compare'}">${ICONS.compare}</button>`
+    + `<button data-go="reign" class="${allGraded()?'':'locked'}" aria-label="Rule your kingdom" title="${allGraded()?'Rule your kingdom':`Grade all ${STATES.length*STATS.length} stats to unlock`}" aria-current="${view.screen==='reign'}">${ICONS.central}</button>`;
+  r.innerHTML=h;
+}
+
+/* ---------- Screens ---------- */
+function renderHome(){
+  const cards=STATES.map(s=>{
+    const n=gradedCount(s.id);
+    return `<button class="card orn skin-${s.id}" data-go="${s.id}" style="--accent:${s.accent}">
+      <div class="em">${charOrEmblem(s.id)}</div>
+      <h2 class="display">${s.name}</h2>
+      <div class="era">${s.chips[1][1]}</div>
+      <div class="pips" aria-label="${n} of ${STATS.length} stats graded">${STATS.map(st=>`<i class="${gradeOf(s.id,st.key)?'on':''}"></i>`).join('')}</div>
+      <div class="cta">${n===STATS.length?'All five stats graded':n?`${n} of ${STATS.length} stats graded`:'Inspect stats'}</div>
+    </button>`;
+  }).join('');
+  const total=STATES.reduce((t,s)=>t+gradedCount(s.id),0);
+  return `<div class="home-head"><h1 class="display"><span class="initial">W</span>hich state built the most power?</h1>
+    <p>Pick a state and study its five stats. Read the evidence for each one and give it a grade from A to F. When all four states are graded, compare your results.</p></div>
+    <div class="roster">${cards}</div>
+    <div class="home-foot"><button class="btn primary" data-go="compare">Compare results</button>${allGraded()?'<button class="btn" data-go="reign">Begin your reign</button>':''}<span class="muted">${total} of ${STATES.length*STATS.length} stats graded</span></div>`;
+}
+
+function renderState(){
+  const s=STATES.find(x=>x.id===view.state); const st=STATS.find(x=>x.key===view.stat);
+  const info=s.stats[st.key]; const cur=gradeOf(s.id,st.key);
+  const rows=STATS.map(k=>{
+    const g=gradeOf(s.id,k.key); const lit=g?PTS[g]*2:0;
+    return `<button class="row" data-stat="${k.key}" aria-pressed="${k.key===view.stat}">
+      <span class="ico">${ICONS[k.key]}</span>
+      <span><span class="name">${k.name}</span><span class="segs">${Array.from({length:10},(_,i)=>`<i class="${i<lit?'on':''}"></i>`).join('')}</span></span>
+      <span class="grade ${g?'':'empty'}">${g||'—'}</span></button>`;
+  }).join('');
+  const n=gradedCount(s.id), pts=points(s.id);
+  const idx=STATS.indexOf(st);
+  const prev=STATS[(idx+STATS.length-1)%STATS.length], next=STATS[(idx+1)%STATS.length];
+  return `<div class="stage skin-${s.id}" style="--accent:${s.accent}">
+    <header class="hero"><h1 class="display">${s.name}</h1><p class="sub">${s.full}</p>
+      <div class="chips">${s.chips.map(c=>`<div class="chip"><small>${c[0]}</small><b>${c[1]}</b></div>`).join('')}</div>
+      ${s.note?`<p class="note">${s.note}</p>`:''}</header>
+    <section class="stats" aria-label="Stats">${rows}</section>
+    <figure class="emblem">${arch(s.id)}${charOrEmblem(s.id)}</figure>
+    <aside class="intel orn" aria-live="polite">
+      <div class="intel-top"><span class="ico">${ICONS[st.key]}</span><h2>${st.name}</h2></div>
+      <p class="head">${info.head}</p>
+      <ul>${info.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <div class="grader"><p>How well did ${['Ottomans','Mughals','Inca'].includes(s.name) ? 'the '+s.name : s.name} build this part of a modern state?</p>
+        <div class="gbtns">${GRADES.map(g=>`<button data-grade="${g}" aria-pressed="${cur===g}" aria-label="Grade ${g}">${g}</button>`).join('')}</div></div>
+      <div class="stepper"><button data-stat="${prev.key}">‹ ${prev.name}</button><button data-stat="${next.key}">${next.name} ›</button></div>
+    </aside>
+    <section class="score orn"><small>Power score</small>
+      <div class="big display">${n===STATS.length?Math.round(pts/(STATS.length*5)*100)+'%':n+' / '+STATS.length}</div>
+      <div class="tiny">${n===STATS.length?`${pts} of ${STATS.length*5} points from your grades`:'stats graded so far — grade all five to see this state’s score'}</div></section>
+    <section class="radar orn">${radar([s])}</section>
+  </div>`;
+}
+
+function renderCompare(){
+  const ranked=[...STATES].sort((a,b)=>points(b.id)-points(a.id));
+  const allDone=STATES.every(s=>gradedCount(s.id)===STATS.length);
+  const board=ranked.map((s,i)=>{
+    const n=gradedCount(s.id), pct=Math.round(points(s.id)/(STATS.length*5)*100);
+    return `<div class="entry orn skin-${s.id}" style="--accent:${s.accent}"><span class="rank">${allDone?i+1:'–'}</span><span class="mini">${emblem(s.id)}</span>
+      <span><b>${s.name}</b><span class="muted" style="font-size:13px">${n===STATS.length?`${points(s.id)} of ${STATS.length*5} points`:`${n} of ${STATS.length} graded`}</span><div class="bar"><span style="width:${pct}%"></span></div></span>
+      <span class="pct">${pct}%</span></div>`;
+  }).join('');
+  const table=`<div class="tablewrap"><table><thead><tr><th>Stat</th>${STATES.map(s=>`<th style="color:${s.accent}">${s.name}</th>`).join('')}</tr></thead><tbody>
+    ${STATS.map(k=>`<tr><td>${k.name}</td>${STATES.map(s=>`<td class="g" style="color:${s.accent}">${gradeOf(s.id,k.key)||'<span class="muted">—</span>'}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div>`;
+  return `<div class="cmp-head"><h1 class="display">Compare your grades</h1>
+    <p>${allDone?'Here is how the four states rank based on your grades.':'Grade all '+STATES.length*STATS.length+' stats to lock in the final rankings. Missing grades count as zero.'}</p>${allDone?'<div class="panel orn rulecall"><h2>Now it is your turn to rule</h2><p class="muted" style="margin:0 0 12px">Build your own kingdom and face seven challengers who threaten your power.</p><button class="btn primary" data-go="reign">Begin your reign</button></div>':''}</div>
+    <div class="cmp"><div><div class="board">${board}</div>${table}</div>
+    <div class="side"><div class="panel orn">${radar(STATES,340)}<div class="legend">${STATES.map(s=>`<span><i style="--c:${s.accent}"></i>${s.name}</span>`).join('')}</div></div>
+      <div style="display:flex;justify-content:flex-end"><button class="btn" data-action="reset">Clear all grades</button></div></div></div>`;
+}
+
+function render(){
+  document.body.dataset.skin = view.screen==='state' ? view.state : '';
+  renderRail();
+  const m=document.getElementById('main');
+  m.innerHTML = view.screen==='home'?renderHome(): view.screen==='state'?renderState(): view.screen==='reign'?renderReign(): renderCompare();
+}
+
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');
+  if(go){
+    const t=go.dataset.go;
+    if(t==='home'||t==='compare'){view.screen=t;}
+    else if(t==='reign'){ view.screen = allGraded() ? 'reign' : 'compare'; }
+    else{ view.screen='state'; if(view.state!==t){ view.state=t; const first=STATS.find(s=>!gradeOf(t,s.key)); view.stat=(first||STATS[0]).key; } }
+    render(); window.scrollTo({top:0}); return;
+  }
+  const st=e.target.closest('[data-stat]');
+  if(st){ view.stat=st.dataset.stat; render(); return; }
+  const gb=e.target.closest('[data-grade]');
+  if(gb){
+    const sid=view.state; store.grades[sid]=store.grades[sid]||{};
+    store.grades[sid][view.stat]=gb.dataset.grade; save();
+    const nextUngraded=STATS.find(s=>!gradeOf(sid,s.key));
+    if(nextUngraded) view.stat=nextUngraded.key;
+    render(); return;
+  }
+  if(reignClick(e)) return;
+  const act=e.target.closest('[data-action="reset"]');
+  if(act && confirm('Clear all grades?')){ store={grades:{},reflection:''}; save(); render(); }
+});
+document.addEventListener('input',e=>{ if(e.target.id==='reflect'){ store.reflection=e.target.value; save(); }
+  if(e.target.id==='kname'){ view.kname=e.target.value; }
+  if(e.target.id==='reign-reflect' && store.reign){ store.reign.reflection=e.target.value; save(); } });
+
+render();
 </script>
 </body>
 </html>
