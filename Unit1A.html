@@ -885,7 +885,7 @@ function scholarChar(){
     <path d="M80 56Q100 46 120 54M82 64Q100 54 118 62" stroke="#cfcac0" stroke-width="1.5" fill="none"/>
   </svg>`;
 }
-const ART = {noble:()=>spanishNoble(), janissary:()=>ottomanOfficer(), soldier:()=>mughalSoldier(), official:()=>mingOfficial(), bishop:bishopChar, scholar:scholarChar};
+const ART = {noble:()=>spanishNoble(), janissary:()=>ottomanOfficer(), soldier:()=>mughalSoldier(), official:()=>mingOfficial(), boyar:()=>russianBoyar(), daimyo:()=>japanDaimyo(), kongo:()=>kongoNoble(), bishop:bishopChar, scholar:scholarChar};
 
 /* ---------- Reign: scenarios ---------- */
 const TITLES = ['King','Queen','Sultan','Emperor','Empress'];
@@ -960,7 +960,37 @@ const SCEN = [
      result:'Other governors send their taxes on time — for now. The next governor rules the same way, just more carefully.'},
     {text:'Accept his generous gifts and let it go.', d:{central:-2,taxes:-1},
      result:'His gifts are lovely. Other governors notice and start keeping more money for themselves.'}],
-   history:'Akbar gave each Mughal province (subah) both a governor and a separate finance officer who reported to the emperor, and he regularly moved nobles to new posts so they could not build local power bases.'}
+   history:'Akbar gave each Mughal province (subah) both a governor and a separate finance officer who reported to the emperor, and he regularly moved nobles to new posts so they could not build local power bases.'},
+  {role:'Noble', who:'The princes of the old families', art:'boyar', title:'Born to command', parallel:'russia',
+   text:'The princes of your oldest families say their birth gives them the right to lead your armies and sit on your council. They refuse to serve under anyone from a lower-ranking family, even when that person is more skilled — and their quarrels over rank have already lost you a battle.',
+   choices:[
+    {text:'Create a new class of officers who receive land only as long as they serve you.', d:{central:2,military:2,unrest:1},
+     result:'Thousands of lesser nobles rush to serve you in return for land. The old princes still sneer at them, but your army now depends on you, not on them.'},
+    {text:'Seize the old families’ estates and hand them to men loyal only to you.', d:{central:3,taxes:1,unrest:4},
+     result:'The great families are broken, and their lands are yours to give away. But fear spreads through the kingdom, and many of your own servants wonder if they will be next.'},
+    {text:'Keep giving the top posts by birth to avoid offending them.', d:{central:-1,military:-1,unrest:-1},
+     result:'The princes are satisfied. Your armies are still led by men chosen for their family names rather than their skill.'}],
+   history:'Ivan III and Ivan IV of Russia granted land (pomestie) to cavalrymen only in return for service, building a service nobility loyal to the ruler. Ivan IV’s oprichnina (1565–1572) seized the lands of many old noble families and killed thousands.'},
+  {role:'Noble', who:'The village warlords', art:'daimyo', title:'Swords in every village', parallel:'japan',
+   text:'After years of civil war, every village is full of armed men. Local warlords can raise farmers with swords and spears in a single night, and peasant uprisings break out whenever taxes rise. Any of these warlords could become the next rival for your throne.',
+   choices:[
+    {text:'Order a weapons hunt: take swords and guns from everyone except your own soldiers.', d:{central:2,law:2,military:1,unrest:2},
+     result:'Your officials collect tens of thousands of weapons. Only your soldiers may now carry arms, and farmers are told to stay on their land and farm.'},
+    {text:'Hire the local warlords and their men into your army.', d:{military:2,taxes:-1},
+     result:'Your army grows quickly, but you now pay men whose first loyalty is still to their local lords.'},
+    {text:'Leave the villages armed so they can defend themselves.', d:{central:-1,law:-1,unrest:-1},
+     result:'The villages are pleased, but every local warlord still has an army waiting to be called up.'}],
+   history:'In 1588 Toyotomi Hideyoshi of Japan ordered a “sword hunt” that took weapons from farmers so that only samurai could be armed. In 1591 he froze social classes so farmers could not become warriors.'},
+  {role:'Official', who:'The governor of the coastal province', art:'kongo', title:'The governor who trades with foreigners', parallel:'kongo',
+   text:'Foreign ships have begun to visit your coast. The governor of the coastal province trades with them directly, buying guns and luxury goods and keeping the profits. He is growing richer and better armed than any other governor, and he stops sending tribute to the capital.',
+   choices:[
+    {text:'Require all foreign trade to pass through royal agents at the capital.', d:{central:2,taxes:2,bureaucracy:1,unrest:1},
+     result:'Foreign goods and guns now flow through your hands first. The governor loses his private profits — and his chance to outgrow you.'},
+    {text:'Let him keep trading if he sends you a share of the profits.', d:{taxes:1,central:-1},
+     result:'The money helps your treasury, but the governor keeps buying guns and grows more independent each year.'},
+    {text:'Close the ports to foreign ships.', d:{central:1,taxes:-2,military:-1},
+     result:'The governor’s trade dries up, but so does your access to foreign goods and weapons.'}],
+   history:'Afonso I of Kongo tried to keep trade with the Portuguese under royal control. In the 1600s the coastal province of Soyo grew rich from foreign trade and broke away from the king’s control.'}
 ];
 
 /* ---------- Reign: helpers and screens ---------- */
@@ -969,7 +999,7 @@ const allGraded = () => STATES.every(s=>gradedCount(s.id)===STATS.length);
 const segBar = v => `<span class="segs">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span>`;
 const kTotal = r => STATS.reduce((t,k)=>t+r.stats[k.key],0);
 const kPct = r => Math.round(kTotal(r)/(STATS.length*10)*100);
-const ratingFor = p => p>=80?'A powerful, centralized state': p>=65?'A strong but divided state': p>=50?'A kingdom still ruled by its nobles':'A crown in name only';
+const ratingFor = p => p>=85?'A powerful, centralized state': p>=70?'A strong but divided state': p>=55?'A kingdom still ruled by its nobles':'A crown in name only';
 const statName = k => k==='unrest' ? 'Unrest' : STATS.find(s=>s.key===k).name;
 
 function kingdomRows(r){
@@ -986,7 +1016,7 @@ function kRadar(r,size){ return radar([{accent:'#2f7dff', vals:STATS.map(k=>r.st
 function renderSetup(){
   const t = view.title || 'King';
   return `<div class="cmp-head"><h1 class="display">Your reign begins</h1>
-    <p>You have studied how six real states built their power. Now it is your turn. Name your kingdom, choose your title, and face seven challengers who threaten your throne. Every decision changes your kingdom’s stats — and pushing too hard can spark a rebellion.</p></div>
+    <p>You have studied how six real states built their power. Now it is your turn. Name your kingdom, choose your title, and face ten challengers who threaten your throne. Every decision changes your kingdom’s stats — and pushing too hard can spark a rebellion.</p></div>
     <div class="panel orn setup-box">
       <label class="field">Kingdom name<input id="kname" maxlength="40" placeholder="The Kingdom of Aravel" value="${esc(view.kname||'')}"></label>
       <p class="field-label">Your title</p>
@@ -1037,7 +1067,7 @@ function decisionLog(r){
 function renderWon(r){
   const pct=kPct(r);
   const list=[{name:esc(r.name), accent:'#2f7dff', pct, mine:true}, ...STATES.map(s=>({name:s.name, accent:s.accent, pct:Math.round(points(s.id)/(STATS.length*5)*100)}))].sort((a,b)=>b.pct-a.pct);
-  return `<div style="--accent:#2f7dff"><div class="cmp-head"><h1 class="display">${esc(r.name)}</h1><p>The ${esc(r.title)} has faced all seven challengers. Your kingdom’s final rating: <b style="color:var(--gold)">${ratingFor(pct)}</b>.</p></div>
+  return `<div style="--accent:#2f7dff"><div class="cmp-head"><h1 class="display">${esc(r.name)}</h1><p>The ${esc(r.title)} has faced all ten challengers. Your kingdom’s final rating: <b style="color:var(--gold)">${ratingFor(pct)}</b>.</p></div>
     <div class="cmp"><div>
       <div class="panel orn"><h2>Your kingdom’s stats</h2><div class="stats">${kingdomRows(r)}</div></div>
       <div class="panel orn" style="margin-top:18px"><h2>Your kingdom vs. the states you graded</h2><div class="board">${list.map((e,i)=>`<div class="entry ${e.mine?'mine':''}" style="--accent:${e.accent}"><span class="rank">${i+1}</span><span></span><span><b>${e.name}</b><div class="bar"><span style="width:${e.pct}%"></span></div></span><span class="pct">${e.pct}%</span></div>`).join('')}</div>
@@ -1213,7 +1243,7 @@ function renderCompare(){
     ${STATS.map(k=>`<tr><td>${k.name}</td>${STATES.map(s=>`<td class="g" style="color:${s.accent}">${gradeOf(s.id,k.key)||'<span class="muted">—</span>'}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div>`;
   return `<div class="cmp-head"><h1 class="display">Compare your grades</h1>
-    <p>${allDone?'Here is how the six states rank based on your grades.':'Grade all '+STATES.length*STATS.length+' stats to lock in the final rankings. Missing grades count as zero.'}</p>${allDone?'<div class="panel orn rulecall"><h2>Now it is your turn to rule</h2><p class="muted" style="margin:0 0 12px">Build your own kingdom and face seven challengers who threaten your power.</p><button class="btn primary" data-go="reign">Begin your reign</button></div>':''}</div>
+    <p>${allDone?'Here is how the six states rank based on your grades.':'Grade all '+STATES.length*STATS.length+' stats to lock in the final rankings. Missing grades count as zero.'}</p>${allDone?'<div class="panel orn rulecall"><h2>Now it is your turn to rule</h2><p class="muted" style="margin:0 0 12px">Build your own kingdom and face ten challengers who threaten your power.</p><button class="btn primary" data-go="reign">Begin your reign</button></div>':''}</div>
     <div class="cmp"><div><div class="board">${board}</div>${table}</div>
     <div class="side"><div class="panel orn">${radar(STATES,340)}<div class="legend">${STATES.map(s=>`<span><i style="--c:${s.accent}"></i>${s.name}</span>`).join('')}</div></div>
       <div style="display:flex;justify-content:flex-end"><button class="btn" data-action="reset">Clear all grades</button></div></div></div>`;
